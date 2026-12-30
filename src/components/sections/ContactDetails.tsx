@@ -1,7 +1,9 @@
+import { contact } from "@/content/contact";
 import { site } from "@/content/site";
 import type { ContactEntry } from "@/content/types";
+import { SerifHeading } from "@/components/ui/Text";
 
-/** Ruled table of the company's contacts and public profiles. */
+/** Sand panel with the company's contacts. The rows share its height, so it ends level with the form beside it. */
 export function ContactDetails() {
   const { contactEmail, contactPhone, legal, social } = site;
   const rows: ContactEntry[] = [
@@ -14,28 +16,28 @@ export function ContactDetails() {
     ...social,
   ];
   return (
-    <dl className="border-t-[4px] border-purple">
-      {rows.map((r) => (
-        <div
-          key={r.label}
-          className="flex items-baseline justify-between gap-x-6 border-b-[4px] border-purple py-2.5 max-sm:flex-col"
-        >
-          <dt className="shrink-0 font-bold">{r.label}</dt>
-          <dd className="sm:text-right">
-            {r.href ? (
-              <a
-                href={r.href}
-                className="underline underline-offset-4 hover:opacity-70"
-                {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                {r.value}
-              </a>
-            ) : (
-              r.value
-            )}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <section className="flex flex-col bg-sand p-[clamp(1.25rem,2.7vw,2.5rem)] lg:order-first">
+      <SerifHeading text={contact.details.title} />
+      <dl className="mt-6 grid flex-1 lg:auto-rows-fr">
+        {rows.map((r) => (
+          <div key={r.label} className="border-t-[4px] border-cream py-4">
+            <dt className="font-bold">{r.label}</dt>
+            <dd className="mt-1 text-lead font-normal">
+              {r.href ? (
+                <a
+                  href={r.href}
+                  className="underline underline-offset-4 hover:opacity-70"
+                  {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {r.value}
+                </a>
+              ) : (
+                r.value
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }

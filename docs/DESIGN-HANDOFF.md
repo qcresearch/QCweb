@@ -80,8 +80,8 @@ Display" first, so a machine that has them installed shows the real faces.
 - **Tighter layout** (2026-12-30, owner's request, about 15–30% shorter pages):
   principles in two columns with the title above;
   FAQ title beside the questions; process steps in one row instead of 2 × 2;
-  shorter About tiles; short cards under "something else"; contacts beside the
-  form, without the three "where to start" cards (the form asks for the area).
+  shorter About tiles; short cards under "something else"; contacts and
+  form in two coloured panels, without the three "where to start" cards (the form asks for the area).
 - **Moving gradients**: the three gradient images are animated.
 - **Card titles are purple**, not cream (cream on sand is about 1.4:1).
 - **"Typical clients" discs** show the warm gradient instead of flat grey,

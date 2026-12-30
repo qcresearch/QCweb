@@ -90,7 +90,7 @@ export const privacyNotice: LegalText[] = [
         ? [
             {
               title: "Contact form",
-              body: "When you press Send, your name, e-mail address, topic and message go to a script in our Google Workspace account, which turns them into an e-mail to us. Your browser connects to Google only at that moment, so Google also receives your IP address.",
+              body: "When you press Send message, your name, e-mail address, topic and message go to a script in our Google Workspace account, which turns them into an e-mail to us. Your browser connects to Google only at that moment, so Google also receives your IP address.",
             },
           ]
         : []),
@@ -141,7 +141,7 @@ export const privacyNotice: LegalText[] = [
         ? [
             {
               title: "Modulo di contatto",
-              body: "Quando premi Send, nome, indirizzo e-mail, argomento e messaggio arrivano a uno script del nostro account Google Workspace, che li trasforma in un'e-mail per noi. Il browser si collega a Google solo in quel momento, quindi Google riceve anche il tuo indirizzo IP.",
+              body: "Quando premi Send message, nome, indirizzo e-mail, argomento e messaggio arrivano a uno script del nostro account Google Workspace, che li trasforma in un'e-mail per noi. Il browser si collega a Google solo in quel momento, quindi Google riceve anche il tuo indirizzo IP.",
             },
           ]
         : []),

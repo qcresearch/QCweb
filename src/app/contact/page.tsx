@@ -16,15 +16,12 @@ export default function ContactPage() {
   return (
     <>
       <PageTitle title={contact.title} lede={contact.lede} />
-      {site.contactFormUrl && site.contactEmail ? (
-        <ContactForm action={site.contactFormUrl} email={site.contactEmail}>
-          <ContactDetails />
-        </ContactForm>
-      ) : (
-        <Container className="pt-12">
-          <ContactDetails />
-        </Container>
-      )}
+      <Container className="grid gap-4 pt-12 lg:grid-cols-[2fr_3fr]">
+        {site.contactFormUrl && site.contactEmail && (
+          <ContactForm action={site.contactFormUrl} email={site.contactEmail} />
+        )}
+        <ContactDetails />
+      </Container>
       <CtaBand
         heading={contact.faq.heading}
         body={contact.faq.body}

@@ -116,7 +116,7 @@ export const pillars: Pillar[] = [
       {
         question: "Can you join a project that is already running?",
         answer:
-          "Yes. Mid-study requests — a reviewer asking for a power justification, an analysis plan that needs to be written before unblinding, a re-analysis — are common. We start with a short review of what exists and tell you honestly what can and cannot be fixed at that stage.",
+          "Yes. Mid-study requests — a reviewer asking for a power justification, an analysis plan that needs to be written before unblinding, a re-analysis — are welcome. We start with a short review of what exists and tell you honestly what can and cannot be fixed at that stage.",
       },
       {
         question: "Do you co-author?",

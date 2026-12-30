@@ -3,7 +3,6 @@ import type { Tone } from "./types";
 /**
  * About page copy. The page is a 3 × 2 grid of tiles (four text tiles and two
  * image tiles) followed by the principles and the FAQ.
- * Everything in square brackets is a placeholder to be replaced.
  */
 export interface AboutTile {
   title: string;
@@ -13,7 +12,7 @@ export interface AboutTile {
 
 export const about = {
   title: "About",
-  lede: "A small, independent methodological consultancy for clinical research, founded in Italy and working across Europe.",
+  lede: "A small, independent methodological consultancy for clinical research, based in Italy.",
   tiles: [
     {
       title: "Origins",
@@ -26,7 +25,7 @@ export const about = {
       title: "Clients",
       tone: "dark",
       body: [
-        "We work with hospitals, universities, scientific societies and companies in Italy and across Europe, in Italian and English. Projects range from a single sample-size memo to multi-year collaborations on registries, guidelines and research tooling.",
+        "We have worked with scientific societies, associations and contract research organisations. Our services are also open to hospitals, universities and companies, in Italian and English, from a single sample-size memo to longer collaborations.",
       ],
     },
     {
@@ -40,9 +39,8 @@ export const about = {
       title: "Team",
       tone: "purple",
       body: [
-        // TODO: replace with the real founder bio.
+        // TODO: add two or three sentences of real biography.
         "Founder — biostatistician and research methodologist",
-        "[Two or three sentences: training, years of experience, fields of clinical research, notable collaborations or publications.]",
       ],
     },
   ] satisfies AboutTile[],

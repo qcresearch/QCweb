@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 import { QMark } from "@/components/brand/QMark";
 import { Container } from "@/components/ui/Container";
 
-/** Dark footer: Q mark + rule, description, three link columns, legal line. */
+/** Dark footer: Q mark + rule, description, three link columns, company details. */
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
@@ -42,11 +42,20 @@ export function SiteFooter() {
 
         <div className="mt-12 h-[6px] bg-cream" />
         <div className="mt-5 flex flex-wrap justify-between gap-x-6 gap-y-2 text-small font-normal">
-          <p>
-            © {year} {site.legalName}. All rights reserved.
+          <p className="basis-full">
+            {[
+              site.legal.fullName,
+              `Registered office: ${site.legal.registeredOffice}`,
+              `VAT no. (P.IVA), tax code and ${site.legal.companiesRegister} no. ${site.legal.vatNumber}`,
+              site.legal.reaNumber && `REA ${site.legal.reaNumber}`,
+              `Share capital ${site.legal.paidUpCapital} fully paid up`,
+              `PEC ${site.legal.pec}`,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
           </p>
           <p>
-            P.IVA {site.legal.vatNumber} · {site.legal.registeredOffice}
+            © {year} {site.name}. All rights reserved.
           </p>
         </div>
       </Container>

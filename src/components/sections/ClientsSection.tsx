@@ -2,11 +2,11 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow, SerifHeading } from "@/components/ui/Text";
 import { asset } from "@/lib/assets";
 
-/** "Typical clients": purple band with five drifting gradient discs and captions. */
+/** "Who it is for" ("Typical clients" in the mockup): purple band with five drifting gradient discs and captions. */
 export function ClientsSection({
   audiences,
-  eyebrow = "Who it is for",
-  title = "Typical clients",
+  eyebrow = "Audience",
+  title = "Who it is for",
 }: {
   audiences: string[];
   eyebrow?: string;

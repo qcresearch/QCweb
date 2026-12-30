@@ -15,7 +15,7 @@ export default function ContactPage() {
     <>
       <PageTitle title={contact.title} lede={contact.lede} />
       <ContactTables />
-      <StartSection />
+      {site.contactEmail && <StartSection />}
       <CtaBand
         heading={contact.faq.heading}
         body={contact.faq.body}

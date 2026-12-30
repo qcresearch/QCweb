@@ -7,11 +7,20 @@ import { LineButton } from "@/components/ui/LineButton";
 import { Eyebrow, SerifHeading, SideNote, toneClass } from "@/components/ui/Text";
 import { mailto } from "@/lib/mailto";
 
-/** Two ruled tables: mailboxes (purple rules) and social links (sand rules). */
+/** Two ruled tables: contacts (purple rules) and social links (sand rules). */
 export function ContactTables() {
+  const { contactEmail, contactPhone, legal } = site;
+  const contacts: ContactEntry[] = [
+    ...(contactEmail ? [{ label: "E-mail", value: contactEmail, href: `mailto:${contactEmail}` }] : []),
+    ...(contactPhone
+      ? [{ label: "Phone", value: contactPhone, href: `tel:${contactPhone.replace(/\s/g, "")}` }]
+      : []),
+    { label: "PEC (certified e-mail)", value: legal.pec, href: `mailto:${legal.pec}` },
+    { label: "Office", value: legal.registeredOffice },
+  ];
   return (
     <Container as="section" className="mt-16 grid items-start gap-x-16 gap-y-12 lg:grid-cols-[3fr_2fr]">
-      <Table rows={site.contacts} rule="border-purple" underline />
+      <Table rows={contacts} rule="border-purple" underline />
       <Table rows={site.social} rule="border-sand" />
     </Container>
   );
@@ -26,7 +35,7 @@ function Table({ rows, rule, underline = false }: { rows: ContactEntry[]; rule: 
           className={`flex items-baseline justify-between gap-x-6 border-b-[6px] py-2.5 text-lead max-sm:flex-col max-sm:gap-0 ${rule}`}
         >
           <dt className="font-bold">{r.label}</dt>
-          <dd>
+          <dd className="sm:text-right">
             {r.href ? (
               <a
                 href={r.href}
@@ -45,7 +54,7 @@ function Table({ rows, rule, underline = false }: { rows: ContactEntry[]; rule: 
   );
 }
 
-/** "You don't know from where to start?" + one card per service area. */
+/** "You don't know from where to start?" + one card per service area, each opening an e-mail. */
 export function StartSection() {
   return (
     <Container as="section" className="pt-section">

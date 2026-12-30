@@ -4,11 +4,12 @@ import type { SiteConfig } from "./types";
  * Site-wide settings.
  *
  * TODO before going live (search for "TODO" across src/content):
- *  - contactEmail / contacts: real mailboxes (the mockup shows
- *    info@ / admin@ / work@quantumcare.com — placeholders until confirmed)
- *  - social: real LinkedIn / GitHub URLs
+ *  - contactEmail, contactPhone: the law requires an e-mail address and a
+ *    second rapid means of contact (see docs/COMPLIANCE.md)
  *  - url: the final domain once registered
- *  - legal.*: identifiers from the visura camerale
+ *
+ * A `null` value is simply not shown: never publish a placeholder or an
+ * address on a domain the company does not own.
  */
 export const site: SiteConfig = {
   name: "Quantum Care",
@@ -19,19 +20,9 @@ export const site: SiteConfig = {
   // TODO: replace with the final domain (no trailing slash).
   url: "https://quantumcare.example",
   locale: "en",
-  // TODO: replace with the real contact address.
-  contactEmail: "info@quantumcare.com",
-  contacts: [
-    // TODO: confirm which mailboxes exist.
-    { label: "Info", value: "info@quantumcare.com", href: "mailto:info@quantumcare.com" },
-    { label: "Admin", value: "admin@quantumcare.com", href: "mailto:admin@quantumcare.com" },
-    { label: "Work with us", value: "work@quantumcare.com", href: "mailto:work@quantumcare.com" },
-  ],
-  social: [
-    // TODO: replace with the real profile URLs.
-    { label: "Linkedin", value: "Quantumcare/linkedin.it", href: "https://www.linkedin.com/" },
-    { label: "Github", value: "Quantumcare/github.it", href: "https://github.com/brigiari" },
-  ],
+  contactEmail: null, // TODO
+  contactPhone: null, // TODO
+  social: [{ label: "Github", value: "github.com/qcresearch", href: "https://github.com/qcresearch" }],
   location: "Umbria, Italy",
   process: [
     {
@@ -56,12 +47,12 @@ export const site: SiteConfig = {
     },
   ],
   legal: {
-    // TODO: fill from visura camerale. Italian company websites must display
-    // these (art. 2250 c.c., art. 7 D.Lgs. 70/2003).
-    registeredOffice: "Umbertide (PG), Italy",
-    vatNumber: "IT — TODO",
-    reaNumber: "PG — TODO",
-    shareCapital: "€ 100,00 i.v.",
-    pec: "TODO",
+    fullName: "QUANTUM CARE società a responsabilità limitata semplificata",
+    registeredOffice: "Via dei Fabbri 4/2, 06019 Umbertide (PG), Italy",
+    vatNumber: "04002720540",
+    companiesRegister: "Registro delle Imprese dell'Umbria",
+    reaNumber: "PG-371822",
+    paidUpCapital: "€ 100,00",
+    pec: "quantumcare@pec.it",
   },
 };

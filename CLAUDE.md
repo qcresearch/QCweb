@@ -56,8 +56,13 @@ change tokens/components accordingly; content stays in `src/content`.
   variant (hamburger + wordmark), both with the full-screen lavender menu.
 - Plan, decisions and roadmap: `docs/PLAN.md`.
 
-## Placeholders
+## Legal requirements
 
-`grep -rn TODO src/content` lists what must be replaced before launch
-(contact mailboxes, social URLs, domain, legal identifiers, founder bio).
-Don't invent real values for these.
+`docs/COMPLIANCE.md` lists what the site must show by law, with sources.
+Company details come from `site.legal` and appear in the footer of every page
+and in `/legal/`; legal texts live in `src/content/legal.ts`, in English and
+Italian. Adding analytics, forms, embeds or another host means updating the
+privacy notice first. Don't claim clients or experience the owner can't prove.
+
+Missing data stays `null` (`grep -rn TODO src/content`): never publish a
+placeholder, and don't invent values.

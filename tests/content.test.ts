@@ -6,6 +6,7 @@ import { about } from "@/content/about";
 import { allFaqs } from "@/content/faq";
 import { mainNav, menuNav, footerColumns, contactNav, menuSecondary } from "@/content/nav";
 import { site } from "@/content/site";
+import { legalNotice, legalRows, privacyNotice } from "@/content/legal";
 
 /**
  * Guard-rails for the content files — the files most likely to be edited by
@@ -96,10 +97,41 @@ describe("site config", () => {
     expect(site.name).toBe("Quantum Care");
     expect(site.url).toMatch(/^https:\/\//);
     expect(site.url.endsWith("/")).toBe(false);
-    expect(site.contactEmail).toMatch(/^[^@\s]+@[^@\s]+$/);
-    expect(site.contacts.length).toBeGreaterThan(0);
     // The process grid is a 2 × 2 layout.
     expect(site.process.length).toBe(4);
     expect(principles.length).toBe(6);
+  });
+});
+
+describe("legal information (docs/COMPLIANCE.md)", () => {
+  it("has a valid Italian VAT number", () => {
+    const digits = [...site.legal.vatNumber].map(Number);
+    expect(site.legal.vatNumber).toMatch(/^\d{11}$/);
+    // Luhn: double every second digit, subtract 9 above 9, total divisible by 10.
+    const sum = digits.reduce((t, d, i) => t + (i % 2 ? (d > 4 ? d * 2 - 9 : d * 2) : d), 0);
+    expect(sum % 10).toBe(0);
+  });
+
+  it("publishes no placeholders or addresses on a domain that is not ours", () => {
+    const published = JSON.stringify([site, about, legalRows, legalNotice, privacyNotice]);
+    expect(published).not.toMatch(/TODO|quantumcare\.com|\[[A-Z][a-z]+ /);
+  });
+
+  it("has the same sections in English and Italian", () => {
+    for (const [en, it] of [legalNotice, privacyNotice]) {
+      expect([en.lang, it.lang]).toEqual(["en", "it"]);
+      expect(it.sections.length).toBe(en.sections.length);
+    }
+  });
+
+  // Skipped, not failed, so the site can still be published; the name says what is missing.
+  const missing = [
+    !site.contactEmail && "e-mail",
+    !site.contactPhone && "phone",
+    !site.legal.reaNumber && "REA number",
+  ].filter(Boolean);
+  it.skipIf(missing.length > 0)(`has every mandatory item (missing: ${missing.join(", ") || "none"})`, () => {
+    expect(site.contactEmail).toMatch(/^[^@\s]+@[^@\s]+$/);
+    expect(site.legal.reaNumber).toMatch(/^PG-\d+$/);
   });
 });

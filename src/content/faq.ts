@@ -9,7 +9,7 @@ export const faqSection = {
 
 export const faqPage = {
   title: "Frequently Asked Questions",
-  lede: "The questions we are asked most often, across study design, evidence synthesis and research tooling. If yours is not here, write to us.",
+  lede: "Common questions about study design, evidence synthesis and research tooling. If yours is not here, write to us.",
 };
 
 /** General questions not tied to one service area. */
@@ -17,12 +17,12 @@ export const generalFaqs: Faq[] = [
   {
     question: "Where are you based, and do you work remotely?",
     answer:
-      "We are based in Umbria, Italy, and work with teams across Italy and Europe. Most engagements run remotely with regular video calls; we travel for kick-offs, panel meetings and workshops when it helps.",
+      "We are based in Umbria, Italy, and work remotely with regular video calls; we can travel for kick-offs, panel meetings and workshops when it helps.",
   },
   {
     question: "In which languages do you work?",
     answer:
-      "Italian and English. Deliverables can be written in either, and we are used to bilingual projects — an Italian protocol with an English statistical analysis plan, for example.",
+      "Italian and English. Deliverables can be written in either, including bilingual projects — an Italian protocol with an English statistical analysis plan, for example.",
   },
   {
     question: "How do you charge?",

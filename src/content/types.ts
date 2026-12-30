@@ -108,9 +108,8 @@ export interface SiteConfig {
   url: string;
   locale: string;
   /** Primary mailbox used by every mailto: button. */
-  contactEmail: string;
-  /** Address table on the Contact page. */
-  contacts: ContactEntry[];
+  contactEmail: string | null;
+  contactPhone: string | null;
   /** Social / external links on the Contact page and footer. */
   social: ContactEntry[];
   location: string;
@@ -120,10 +119,21 @@ export interface SiteConfig {
   legal: LegalInfo;
 }
 
+/** Shown on every page (footer) and on /legal/. Sources: docs/COMPLIANCE.md. */
 export interface LegalInfo {
+  fullName: string;
   registeredOffice: string;
+  /** Eleven digits; also the tax code and the companies-register number. */
   vatNumber: string;
-  reaNumber: string;
-  shareCapital: string;
+  companiesRegister: string;
+  reaNumber: string | null;
+  paidUpCapital: string;
   pec: string;
+}
+
+/** A text the law requires, in both languages of the site's readers. */
+export interface LegalText {
+  lang: "en" | "it";
+  heading: string;
+  sections: { title: string; body: string }[];
 }

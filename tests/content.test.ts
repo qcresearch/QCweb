@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
 import { pillars, getPillar } from "@/content/pillars";
 import { projects } from "@/content/projects";
 import { principles } from "@/content/principles";
@@ -127,11 +128,36 @@ describe("legal information (docs/COMPLIANCE.md)", () => {
   // Skipped, not failed, so the site can still be published; the name says what is missing.
   const missing = [
     !site.contactEmail && "e-mail",
-    !site.contactPhone && "phone",
+    !site.contactFormUrl && !site.contactPhone && "contact form or phone",
     !site.legal.reaNumber && "REA number",
   ].filter(Boolean);
   it.skipIf(missing.length > 0)(`has every mandatory item (missing: ${missing.join(", ") || "none"})`, () => {
     expect(site.contactEmail).toMatch(/^[^@\s]+@[^@\s]+$/);
     expect(site.legal.reaNumber).toMatch(/^PG-\d+$/);
+  });
+});
+
+describe("contact form script (docs/contact-form.gs)", () => {
+  const sendEmail = vi.fn();
+  const doPost = new Function(
+    "MailApp",
+    "ContentService",
+    `${readFileSync("docs/contact-form.gs", "utf8")}; return doPost;`,
+  )({ sendEmail }, { createTextOutput: (t: string) => t });
+  const good = { name: "Ada", email: "ada@example.org", topic: "Research", message: "Hello" };
+
+  it("mails a valid message to the company address, with reply-to the sender", () => {
+    expect(doPost({ parameter: good })).toBe("sent");
+    expect(sendEmail).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ to: site.contactEmail, replyTo: good.email }),
+    );
+  });
+
+  it("sends nothing when a field is missing, the address is malformed or the bot field is filled", () => {
+    sendEmail.mockClear();
+    for (const bad of [{ message: " " }, { name: "" }, { email: "a@b.it,c@d.it" }, { extra: "x" }]) {
+      expect(doPost({ parameter: { ...good, ...bad } })).toBe("invalid");
+    }
+    expect(sendEmail).not.toHaveBeenCalled();
   });
 });

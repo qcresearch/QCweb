@@ -70,7 +70,7 @@ Every pillar page follows the same skeleton so visitors learn it once:
 | Output | **Static export** (`output: "export"`) | No server, free hosting, trivially portable; everything the site needs is static |
 | Hosting | GitHub Pages via Actions (workflow included); Vercel also works unchanged | Free, in the repo, automatic on push to `main` |
 | Content | Typed TypeScript objects in `src/content/` | Content is reviewable in PRs, type-checked, and tested; no CMS to operate |
-| Contact | `mailto:` with pre-filled subjects | Zero infrastructure; upgrade path to a form service later |
+| Contact | `mailto:` with pre-filled subjects, plus a form sent by a Google Apps Script (`docs/CONTACT-FORM.md`) | The e-mail provider is already Google: no further data processor |
 | Quality | ESLint, `tsc`, Vitest content tests, CI on every push | Same bar as the other repos |
 
 ### Content / design separation (the rule that makes the redesign cheap)
@@ -143,7 +143,7 @@ See `docs/DESIGN-HANDOFF.md` for the checklist of what to ask the designer for.
 
 ### Later / optional
 - [ ] Italian version (second content set + `/it/` routes or a locale switch)
-- [ ] Contact form (Formspree / Netlify Forms / Cloudflare Worker)
+- [x] Contact form (Google Apps Script; needs `contactFormUrl`)
 - [ ] Per-project pages under `/research/<slug>/` (generateStaticParams)
 - [ ] Publications / talks list; blog or notes (MDX)
 - [ ] Privacy-friendly analytics (Plausible / Umami) + updated privacy notice
@@ -162,7 +162,7 @@ See `docs/DESIGN-HANDOFF.md` for the checklist of what to ask the designer for.
 
 ## 7. Open points (need the owner)
 
-1. Final contact e-mail address and domain.
+1. Move the site to `quantumcare.science` (e-mail already there).
 2. Company identifiers for `/legal/` (from the visura camerale).
 3. Founder/team bio and whether to show names and photos.
 4. Whether to mention "women-led" / impresa femminile as positioning.

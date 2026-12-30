@@ -4,9 +4,10 @@ import type { SiteConfig } from "./types";
  * Site-wide settings.
  *
  * TODO before going live (search for "TODO" across src/content):
- *  - contactEmail, contactPhone: the law requires an e-mail address and a
- *    second rapid means of contact (see docs/COMPLIANCE.md)
  *  - url: the final domain once registered
+ *
+ * contactFormUrl is the script in docs/CONTACT-FORM.md. Besides the e-mail
+ * address the law requires a second rapid means of contact: a form or a phone.
  *
  * A `null` value is simply not shown: never publish a placeholder or an
  * address on a domain the company does not own.
@@ -20,8 +21,9 @@ export const site: SiteConfig = {
   // TODO: replace with the final domain (no trailing slash).
   url: "https://quantumcare.example",
   locale: "en",
-  contactEmail: null, // TODO
-  contactPhone: null, // TODO
+  contactEmail: "info@quantumcare.science",
+  contactFormUrl: "https://script.google.com/macros/s/AKfycbwlXOSvCnXxqwlfK50BTKSt0nWOROJMtj3npd4q1s1qlGBut4l_ZUW8g_KImdV96XIEvg/exec",
+  contactPhone: null,
   social: [{ label: "Github", value: "github.com/qcresearch", href: "https://github.com/qcresearch" }],
   location: "Umbria, Italy",
   process: [

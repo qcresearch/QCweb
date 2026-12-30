@@ -1,7 +1,7 @@
 import type { LegalText } from "./types";
 import { site } from "./site";
 
-const { legal, contactEmail, contactPhone } = site;
+const { legal, contactEmail, contactFormUrl, contactPhone } = site;
 const reach = [contactEmail, contactPhone, `PEC ${legal.pec}`].filter(Boolean).join(", ");
 const controller = `${legal.fullName}, ${legal.registeredOffice}. ${reach}.`;
 
@@ -63,9 +63,10 @@ export const legalNotice: LegalText[] = [
 
 /**
  * Privacy notice (art. 13 GDPR). It describes a static site with no cookies,
- * analytics, forms or third-party content: update it before adding any.
+ * analytics or third-party content; the contact form is mentioned only when it
+ * is active. Update it before adding anything else.
  */
-export const privacyUpdated = { en: "29 December 2026", it: "29 dicembre 2026" };
+export const privacyUpdated = { en: "30 December 2026", it: "30 dicembre 2026" };
 
 export const privacyNotice: LegalText[] = [
   {
@@ -83,8 +84,16 @@ export const privacyNotice: LegalText[] = [
       },
       {
         title: "When you contact us",
-        body: "We use your contact details and what you write only to reply and, if you ask for it, to prepare a proposal. The legal basis is taking steps at your request before a contract (art. 6(1)(b) GDPR) or our legitimate interest in answering (art. 6(1)(f)). You are free not to provide data, but then we cannot reply. Please do not send patient data or other health data by e-mail.",
+        body: "We use your contact details and what you write only to reply and, if you ask for it, to prepare a proposal. The legal basis is taking steps at your request before a contract (art. 6(1)(b) GDPR) or our legitimate interest in answering (art. 6(1)(f)). You are free not to provide data, but then we cannot reply. Please do not send patient data or other health data.",
       },
+      ...(contactFormUrl
+        ? [
+            {
+              title: "Contact form",
+              body: "When you press Send, your name, e-mail address, topic and message go to a script in our Google Workspace account, which turns them into an e-mail to us. Your browser connects to Google only at that moment, so Google also receives your IP address.",
+            },
+          ]
+        : []),
       {
         title: "Applications and CVs",
         body: "We use CVs only to assess a possible collaboration (art. 6(1)(b) GDPR). Please leave out health data and other sensitive information that is not needed.",
@@ -95,11 +104,11 @@ export const privacyNotice: LegalText[] = [
       },
       {
         title: "Who receives data",
-        body: "Our e-mail and IT providers, acting on our instructions, and our accountants and legal advisers when needed. We do not sell data, publish it or use it for marketing, profiling or automated decisions.",
+        body: "Google, which provides our e-mail (Google Workspace), and our other IT providers, acting on our instructions, and our accountants and legal advisers when needed. We do not sell data, publish it or use it for marketing, profiling or automated decisions.",
       },
       {
         title: "Transfers outside the EU",
-        body: "GitHub, Inc. is in the United States and declares that it adheres to the EU–U.S. Data Privacy Framework, covered by the European Commission's adequacy decision (EU) 2023/1795.",
+        body: "Our e-mail may also be processed outside the EU, including in the United States. GitHub, Inc. and Google LLC are in the United States and declare that they adhere to the EU–U.S. Data Privacy Framework, covered by the European Commission's adequacy decision (EU) 2023/1795.",
       },
       {
         title: "Your rights",
@@ -126,8 +135,16 @@ export const privacyNotice: LegalText[] = [
       },
       {
         title: "Quando ci contatti",
-        body: "Usiamo i tuoi recapiti e ciò che ci scrivi solo per risponderti e, se lo chiedi, per preparare una proposta. La base giuridica è l'esecuzione di misure precontrattuali su tua richiesta (art. 6, par. 1, lett. b, GDPR) o il nostro legittimo interesse a rispondere (lett. f). Fornire i dati è facoltativo, ma senza non possiamo risponderti. Non inviare via e-mail dati di pazienti o altri dati sulla salute.",
+        body: "Usiamo i tuoi recapiti e ciò che ci scrivi solo per risponderti e, se lo chiedi, per preparare una proposta. La base giuridica è l'esecuzione di misure precontrattuali su tua richiesta (art. 6, par. 1, lett. b, GDPR) o il nostro legittimo interesse a rispondere (lett. f). Fornire i dati è facoltativo, ma senza non possiamo risponderti. Non inviarci dati di pazienti o altri dati sulla salute.",
       },
+      ...(contactFormUrl
+        ? [
+            {
+              title: "Modulo di contatto",
+              body: "Quando premi Send, nome, indirizzo e-mail, argomento e messaggio arrivano a uno script del nostro account Google Workspace, che li trasforma in un'e-mail per noi. Il browser si collega a Google solo in quel momento, quindi Google riceve anche il tuo indirizzo IP.",
+            },
+          ]
+        : []),
       {
         title: "Candidature e curriculum",
         body: "Usiamo i curriculum solo per valutare una possibile collaborazione (art. 6, par. 1, lett. b, GDPR). Non inserire dati sulla salute o altre informazioni sensibili non necessarie.",
@@ -138,11 +155,11 @@ export const privacyNotice: LegalText[] = [
       },
       {
         title: "Chi riceve i dati",
-        body: "I nostri fornitori di posta elettronica e servizi informatici, che agiscono su nostre istruzioni, e se necessario i nostri consulenti contabili e legali. Non vendiamo né diffondiamo i dati e non li usiamo per marketing, profilazione o decisioni automatizzate.",
+        body: "Google, che fornisce la nostra posta elettronica (Google Workspace), e gli altri nostri fornitori informatici, che agiscono su nostre istruzioni, e se necessario i nostri consulenti contabili e legali. Non vendiamo né diffondiamo i dati e non li usiamo per marketing, profilazione o decisioni automatizzate.",
       },
       {
         title: "Trasferimenti fuori dall'UE",
-        body: "GitHub, Inc. ha sede negli Stati Uniti e dichiara di aderire al Data Privacy Framework UE-USA, oggetto della decisione di adeguatezza (UE) 2023/1795 della Commissione europea.",
+        body: "La nostra posta può essere trattata anche fuori dall'UE, compresi gli Stati Uniti. GitHub, Inc. e Google LLC hanno sede negli Stati Uniti e dichiarano di aderire al Data Privacy Framework UE-USA, oggetto della decisione di adeguatezza (UE) 2023/1795 della Commissione europea.",
       },
       {
         title: "I tuoi diritti",

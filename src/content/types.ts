@@ -109,6 +109,8 @@ export interface SiteConfig {
   locale: string;
   /** Primary mailbox used by every mailto: button. */
   contactEmail: string | null;
+  /** Address the contact form posts to; the form is hidden while it is null. */
+  contactFormUrl: string | null;
   contactPhone: string | null;
   /** Social / external links on the Contact page and footer. */
   social: ContactEntry[];

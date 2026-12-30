@@ -1,7 +1,8 @@
 # Obblighi di legge per il sito
 
 Verifica del 29 dicembre 2026 per una S.r.l.s. italiana, microimpresa, con un
-sito informativo: niente vendita online, moduli, cookie o statistiche. Non
+sito informativo: niente vendita online, cookie o statistiche; un modulo di
+contatto (aggiunto il 30 dicembre 2026, vedi `CONTACT-FORM.md`). Non
 sostituisce il parere di un legale o del commercialista.
 
 ## Cosa deve esserci, sempre e su ogni sito della società
@@ -20,6 +21,10 @@ Per questo stanno nel footer di ogni pagina e in `/legal/`.
 | Numero REA o registro delle imprese, e-mail, contatti rapidi | [Art. 7 D.Lgs. 70/2003][ec7] | 103–10.000 €, raddoppiabili ([art. 21][ec21]) |
 | Un secondo contatto rapido **oltre all'e-mail** (telefono o modulo) | [Corte di giustizia UE, C-298/07][cgue] | come sopra |
 | Informativa privacy | Artt. 12–14 [GDPR][gdpr] | fino a 20 milioni € o 4% del fatturato (art. 83) |
+
+Il modulo basta al posto del telefono solo se si risponde in fretta via e-mail
+(nel caso deciso dalla Corte: 30–60 minuti). A chi, dopo aver scritto, chiede un
+contatto non elettronico va dato un recapito, per esempio un telefono.
 
 La PEC non è obbligatoria sul sito: la pubblichiamo perché è un recapito utile.
 Le stesse indicazioni degli artt. 2250 e 2463-bis valgono anche per atti e

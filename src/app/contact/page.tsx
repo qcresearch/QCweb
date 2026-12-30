@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { contact } from "@/content/contact";
 import { site } from "@/content/site";
+import { ContactForm } from "@/components/sections/ContactForm";
 import { ContactTables, StartSection } from "@/components/sections/ContactSections";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { PageTitle } from "@/components/sections/PageTitle";
@@ -15,6 +16,9 @@ export default function ContactPage() {
     <>
       <PageTitle title={contact.title} lede={contact.lede} />
       <ContactTables />
+      {site.contactFormUrl && site.contactEmail && (
+        <ContactForm action={site.contactFormUrl} email={site.contactEmail} />
+      )}
       {site.contactEmail && <StartSection />}
       <CtaBand
         heading={contact.faq.heading}

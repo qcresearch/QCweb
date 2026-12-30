@@ -10,7 +10,7 @@ import { mailto } from "@/lib/mailto";
 /** Two ruled tables: mailboxes (purple rules) and social links (sand rules). */
 export function ContactTables() {
   return (
-    <Container as="section" className="mt-[126px] grid grid-cols-[813px_1fr] gap-x-[95px] max-xl:grid-cols-1 max-xl:gap-y-16 max-lg:mt-16">
+    <Container as="section" className="mt-16 grid items-start gap-x-16 gap-y-12 lg:grid-cols-[3fr_2fr]">
       <Table rows={site.contacts} rule="border-purple" underline />
       <Table rows={site.social} rule="border-sand" />
     </Container>
@@ -19,11 +19,11 @@ export function ContactTables() {
 
 function Table({ rows, rule, underline = false }: { rows: ContactEntry[]; rule: string; underline?: boolean }) {
   return (
-    <dl className={`border-t-[8px] ${rule}`}>
+    <dl className={`border-t-[6px] ${rule}`}>
       {rows.map((r) => (
         <div
           key={r.label}
-          className={`flex items-baseline justify-between gap-6 border-b-[8px] pb-[16px] pt-[19px] text-[26px] leading-none max-sm:flex-col max-sm:gap-2 max-sm:text-[20px] ${rule}`}
+          className={`flex items-baseline justify-between gap-x-6 border-b-[6px] py-2.5 text-lead max-sm:flex-col max-sm:gap-0 ${rule}`}
         >
           <dt className="font-bold">{r.label}</dt>
           <dd>
@@ -48,16 +48,14 @@ function Table({ rows, rule, underline = false }: { rows: ContactEntry[]; rule: 
 /** "You don't know from where to start?" + one card per service area. */
 export function StartSection() {
   return (
-    <Container as="section" className="mt-[240px] max-lg:mt-20">
-      <div className="flex items-center justify-between gap-10 max-lg:flex-col max-lg:items-start">
-        <SerifHeading text={contact.start.title} size={60} />
-        <SideNote className="mr-[170px] max-xl:mr-0">{contact.start.note}</SideNote>
+    <Container as="section" className="pt-section">
+      <div className="grid items-end gap-x-4 gap-y-6 lg:grid-cols-3">
+        <SerifHeading text={contact.start.title} className="lg:col-span-2" />
+        <SideNote>{contact.start.note}</SideNote>
       </div>
-      <ul className="mt-[106px] grid grid-cols-3 gap-[18px] max-lg:mt-12 max-lg:grid-cols-1">
+      <ul className="mt-10 grid gap-4 lg:grid-cols-3">
         {pillars.map((p) => (
-          <li key={p.slug}>
-            <ContactCard pillar={p} />
-          </li>
+          <ContactCard key={p.slug} pillar={p} />
         ))}
       </ul>
     </Container>
@@ -66,23 +64,15 @@ export function StartSection() {
 
 function ContactCard({ pillar }: { pillar: Pillar }) {
   return (
-    <article className={`flex min-h-[470px] flex-col p-[30px] pb-[41px] pt-[40px] max-sm:min-h-0 ${toneClass[pillar.tone]}`}>
-      <Eyebrow size={15}>{pillar.eyebrow}</Eyebrow>
-      <h3 className="mt-[22px] min-h-[90px] text-[45px] font-bold leading-none tracking-[-0.01em] text-cream max-sm:min-h-0 max-sm:text-[34px]">
-        {pillar.shortTitle === "Research & tools" ? (
-          <>
-            Research
-            <br />
-            and tools
-          </>
-        ) : (
-          pillar.shortTitle
-        )}
+    <li className={`row-span-4 grid grid-rows-subgrid gap-y-0 p-[clamp(1.25rem,1.9vw,1.75rem)] ${toneClass[pillar.tone]}`}>
+      <Eyebrow>{pillar.eyebrow}</Eyebrow>
+      <h3 className="mt-4 text-heading font-bold tracking-[-0.01em] text-card-title">
+        {pillar.shortTitle}
       </h3>
-      <p className="mt-[40px] text-[20px] leading-[24px] max-sm:mt-6">{pillar.cta.body}</p>
-      <div className="mt-auto pt-[37px]">
+      <p className="mt-12 font-normal">{pillar.cta.body}</p>
+      <div className="mt-8">
         <LineButton href={mailto(pillar.cta.mailSubject)}>{pillar.cta.buttonLabel}</LineButton>
       </div>
-    </article>
+    </li>
   );
 }

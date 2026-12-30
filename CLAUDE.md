@@ -13,11 +13,12 @@ consultancy). Next.js 16 App Router, TypeScript, Tailwind 4, **static export**.
 - **Trailing slashes.** Internal hrefs end with `/` (`trailingSlash: true`).
 - Keep `npm run verify` green (lint, typecheck, vitest, build).
 
-## The design is the designer's mockup — follow it, don't reinterpret it
+## The design follows the designer's mockup, harmonised
 
 `graphics/version1/` (HOME, SERVICE, ABOUT, CONTACTS, MENU as SVG + PDF) is
-the source of truth for the visual design. The site reproduces it 1:1 at the
-1512 px canvas width:
+the source of truth for composition, palette and glyphs. Sizes, spacing and
+margins were harmonised at the owner's request (2026-12-29), so they are
+**not** the mockup's pixel values:
 
 - Palette and fonts: `globals.css` `@theme` (cream/ink/purple/lavender/sand/grey).
   Designer's fonts are **Lastik** (headings, line-height 1) and **Neue Haas
@@ -26,10 +27,16 @@ the source of truth for the visual design. The site reproduces it 1:1 at the
   add font files from "free download" sites; see `docs/DESIGN-HANDOFF.md`.
 - `public/` assets must go through `asset()` (`src/lib/assets.ts`) so they
   work under the GitHub Pages sub-path.
-- Type sizes are the mockup's pixel values (100/80/60/45/30/26/22/20/18/15),
-  written as Tailwind arbitrary values — do not replace them with a scale.
-- Gutter is 40 px left / **22 px right** (the designer's frame); cards are
-  471 px wide with 18 px gaps; rules are 8 px; insets are `bg-cream/50`.
+- Type: six fluid sizes (`text-display/title/heading/lead/body/small`).
+  Spacing: `section`, `band`, `gutter`, `edge`. All in `globals.css`; don't
+  add one-off pixel sizes.
+- Side margins are symmetric. Full-bleed blocks use `px-edge` so their text
+  lines up with `Container` at any width.
+- `LineButton` rules are cream on cards, lavender on purple, as in the mockup.
+- Card titles use `--color-card-title` (purple); the mockup's cream was
+  unreadable on sand and grey.
+- The designer's gradient images move through `LivingGradient` (WebGL2); the
+  still image shows without WebGL2 or with reduced motion.
 - Brand glyphs (wordmark, Q mark, arrows, icons) are traced paths in
   `src/components/brand/` — don't substitute icon fonts.
 - Below `lg` the layout stacks; there is no mobile mockup, so mobile decisions

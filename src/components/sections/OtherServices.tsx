@@ -7,13 +7,13 @@ import { PillarCard } from "./PillarCard";
 /** "Are you looking for something else?" — the other two service areas. */
 export function OtherServices({ pillars }: { pillars: Pillar[] }) {
   return (
-    <Container as="section" className="grid grid-cols-[491px_1fr] gap-x-[0] pt-[200px] max-lg:grid-cols-1 max-lg:gap-y-10 max-lg:pt-20">
+    <Container as="section" className="grid gap-x-4 gap-y-10 py-section lg:grid-cols-3">
       <div>
-        <Eyebrow size={18}>Services</Eyebrow>
-        <SerifHeading text={"Are you\nlooking for\nsomething else?"} size={60} className="mt-[10px]" />
-        <p className="mt-[52px] text-[26px] leading-none max-sm:text-[20px]">Discover what else we offer.</p>
+        <Eyebrow>Services</Eyebrow>
+        <SerifHeading text={"Are you\nlooking for\nsomething else?"} className="mt-2" />
+        <p className="mt-5 text-lead">Discover what else we offer.</p>
       </div>
-      <div className="grid grid-cols-2 gap-[17px] max-md:grid-cols-1">
+      <div className="grid gap-4 md:grid-cols-2 lg:col-span-2">
         {pillars.map((p) => (
           <PillarCard key={p.slug} pillar={p} buttonLabel={home.services.buttonLabel} />
         ))}

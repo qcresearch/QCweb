@@ -21,29 +21,27 @@ export function FaqSection({
 }) {
   return (
     <section className={`bg-grey text-ink ${className}`}>
-      <Container className="pb-[168px] pt-[205px] max-lg:py-20">
+      <Container className="py-section">
         <div className="text-center">
-          <Eyebrow size={18} bold={false}>
-            {eyebrow}
-          </Eyebrow>
-          <SerifHeading text={title} size={60} className="mt-[10px]" />
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <SerifHeading text={title} className="mt-2" />
         </div>
-        <div className="mx-auto mt-[70px] w-[899px] max-w-full space-y-[36px] max-lg:mt-12">
+        <div className="mx-auto mt-12 max-w-[800px] space-y-8">
           {groups.map(({ group, items }) => (
             <div key={group ?? "faq"}>
-              {group && <Eyebrow size={15} className="mb-[14px]">{group}</Eyebrow>}
-              <ul className="space-y-[8px]">
+              {group && <Eyebrow className="mb-3">{group}</Eyebrow>}
+              <ul className="space-y-1.5">
                 {items.map((f) => (
                   <li key={f.question}>
                     <details className="group">
-                      <summary className="flex min-h-[83px] cursor-pointer items-center justify-between gap-6 bg-cream py-[22px] pl-[36px] pr-[30px] text-[30px] font-medium leading-[37px] max-sm:pl-5 max-sm:pr-4 max-sm:text-[20px] max-sm:leading-[26px]">
+                      <summary className="flex cursor-pointer items-center justify-between gap-6 bg-cream px-5 py-4 text-lead sm:px-7">
                         <span>{f.question}</span>
-                        <span className="flex size-[38px] shrink-0 items-center justify-center bg-lavender">
-                          <PlusIcon className="size-[22px] group-open:hidden" />
-                          <MinusIcon className="hidden size-[22px] group-open:block" />
+                        <span className="flex size-8 shrink-0 items-center justify-center bg-lavender/20">
+                          <PlusIcon className="size-4 group-open:hidden" />
+                          <MinusIcon className="hidden size-4 group-open:block" />
                         </span>
                       </summary>
-                      <div className="bg-purple px-[36px] py-[36px] text-[20px] leading-[24px] text-cream max-sm:px-5 max-sm:py-6 max-sm:text-[17px] max-sm:leading-[22px]">
+                      <div className="bg-purple px-5 py-6 font-normal text-cream sm:px-7">
                         {f.answer}
                       </div>
                     </details>

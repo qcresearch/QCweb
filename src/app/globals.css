@@ -11,9 +11,8 @@
  *   sand     #E1DAC0  cards, principles band
  *   grey     #BBBBBB  cards, FAQ band
  *
- * Type: Instrument Serif for headings (line-height 1.0), Helvetica Neue for
- * everything else (Inter is loaded as the free fallback where Helvetica Neue
- * is not installed). Sizes are the mockup's pixel sizes, not a modular scale.
+ * Type and spacing are a harmonised, fluid version of the mockup: same
+ * hierarchy and proportions, six sizes instead of ten, scaled to the viewport.
  */
 @theme {
   --color-cream: #fdfbf1;
@@ -22,7 +21,9 @@
   --color-lavender: #bbb2ff;
   --color-sand: #e1dac0;
   --color-grey: #bbbbbb;
-  --color-placeholder: #d9d9d9;
+  /* Card titles. The mockup uses cream, which is about 1.4:1 on sand (unreadable);
+     purple is the mockup's own colour for the 01–04 numerals. */
+  --color-card-title: var(--color-purple);
 
   /* Designer's faces first (used automatically once licensed files are installed
      locally or loaded via next/font/local), then the free stand-ins. */
@@ -30,12 +31,36 @@
   --font-sans: "Neue Haas Grotesk Text", "Neue Haas Grotesk Display", "Helvetica Neue",
     var(--font-sans-face), Helvetica, Arial, sans-serif;
 
-  /* Mockup canvas width and page gutter. */
-  --container-site: 1512px;
-  --spacing-gutter: 40px;
+  /* Type scale (min → size at the 1512px canvas). */
+  --text-display: clamp(2.5rem, 4.4vw, 4.125rem);
+  --text-display--line-height: 1;
+  --text-title: clamp(2rem, 3.2vw, 3rem);
+  --text-title--line-height: 1;
+  --text-heading: clamp(1.625rem, 2.2vw, 2.0625rem);
+  --text-heading--line-height: 1.05;
+  --text-lead: clamp(1.125rem, 1.4vw, 1.3125rem);
+  --text-lead--line-height: 1.35;
+  --text-body: 1rem;
+  --text-body--line-height: 1.4;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
 
-  --radius-inset: 15px;
-  --radius-pill: 14.5px;
+  /* Vertical rhythm: gap between sections, padding inside coloured bands. */
+  --spacing-section: clamp(4.5rem, 8vw, 7.5rem);
+  --spacing-band: clamp(3.5rem, 6vw, 5.5rem);
+
+  /* Page side padding: equal on both sides, and past the 1512px canvas it grows
+     so full-bleed blocks line up with everything else. */
+  --spacing-gutter: clamp(1.25rem, 2.7vw, 2.5rem);
+  --spacing-edge: max(var(--spacing-gutter), calc(50vw - 756px + var(--spacing-gutter)));
+
+  --radius-inset: 12px;
+
+  --animate-drift: drift 16s ease-in-out infinite alternate;
+  @keyframes drift {
+    from { background-position: 0% 10%; }
+    to { background-position: 100% 90%; }
+  }
 }
 
 html {
@@ -46,8 +71,9 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 22px;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

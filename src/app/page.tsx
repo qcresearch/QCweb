@@ -16,7 +16,7 @@ export default function HomePage() {
         eyebrow={home.principles.eyebrow}
         title={home.principles.title}
         band
-        className="mt-[148px] max-lg:mt-20"
+        className="mt-section"
       />
       <ProjectsSection />
       <CtaBand
@@ -24,7 +24,7 @@ export default function HomePage() {
         body={home.cta.body}
         buttonLabel={home.cta.buttonLabel}
         href={mailto(home.cta.mailSubject)}
-        className="mt-[159px] max-lg:mt-20"
+        className="mt-section"
       />
     </>
   );

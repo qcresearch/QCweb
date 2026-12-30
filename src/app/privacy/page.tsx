@@ -37,16 +37,18 @@ export default function PrivacyPage() {
   return (
     <>
       <PageTitle title="Privacy notice" />
-      <Container className="mx-auto mt-[120px] max-w-[899px] pb-[160px] max-lg:mt-16 max-lg:pb-20">
-        <dl className="space-y-[40px]">
+      <Container className="pb-section pt-16">
+        <div className="mx-auto max-w-[800px]">
+        <dl className="space-y-8">
           {sections.map(([title, body]) => (
             <div key={title}>
-              <dt className="text-[26px] font-bold leading-[33px]">{title}</dt>
-              <dd className="mt-[10px] text-[20px] leading-[24px]">{body}</dd>
+              <dt className="text-lead font-bold">{title}</dt>
+              <dd className="mt-2 font-normal">{body}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-[60px] text-[15px] leading-[23px]">Last updated: September 2026.</p>
+        <p className="mt-12 text-small">Last updated: September 2026.</p>
+        </div>
       </Container>
     </>
   );

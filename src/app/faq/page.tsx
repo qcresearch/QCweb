@@ -19,7 +19,7 @@ export default function FaqPage() {
         groups={allFaqs}
         eyebrow="Pick the area closest to your question"
         title="Questions, by area"
-        className="mt-[120px] max-lg:mt-16"
+        className="mt-section"
       />
       <CtaBand
         heading={home.cta.heading}

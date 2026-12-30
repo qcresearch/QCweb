@@ -14,7 +14,7 @@ import { Container } from "@/components/ui/Container";
  *  - home:  Q mark · horizontal lower-case nav · "contact" button
  *  - inner: hamburger · centred wordmark · "contact" button
  * Both open the full-screen lavender menu (the home nav collapses into it on
- * narrow screens). Header height is the mockup's 118px.
+ * narrow screens).
  */
 export function SiteHeader() {
   const pathname = usePathname();
@@ -35,7 +35,7 @@ export function SiteHeader() {
   const contactButton = (
     <Link
       href={contactNav.href}
-      className="flex h-[45px] items-center bg-purple px-[22px] text-[22px] leading-none text-cream transition-opacity hover:opacity-90 max-sm:h-[38px] max-sm:px-4 max-sm:text-[17px]"
+      className="flex h-10 items-center bg-purple px-5 text-cream transition-opacity hover:opacity-90"
     >
       {contactNav.label}
     </Link>
@@ -47,27 +47,27 @@ export function SiteHeader() {
       onClick={() => setOpen(true)}
       aria-label="Open menu"
       aria-expanded={open}
-      className="flex h-[45px] items-center text-ink"
+      className="flex h-11 cursor-pointer items-center text-ink"
     >
-      <HamburgerIcon className="h-[33px] w-[39px]" />
+      <HamburgerIcon className="h-6 w-7" />
     </button>
   );
 
   return (
     <>
       <header className="relative z-30">
-        <Container className="flex h-[118px] items-center justify-between pl-[61px] pr-[71px] max-lg:h-[88px] max-lg:px-gutter max-sm:px-5">
+        <Container className="flex h-24 items-center justify-between">
           {isHome ? (
             <>
               <Link href="/" aria-label="Quantum Care — home" className="text-ink">
-                <QMark className="h-[57px] w-[44px] max-sm:h-[44px] max-sm:w-[34px]" />
+                <QMark className="h-11 w-auto" />
               </Link>
-              <nav aria-label="Main" className="flex items-center gap-[60px] max-lg:hidden">
+              <nav aria-label="Main" className="flex items-center gap-[clamp(1.5rem,3vw,3rem)] max-lg:hidden">
                 {mainNav.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="text-[22px] leading-none text-ink transition-opacity hover:opacity-70"
+                    className="text-ink transition-opacity hover:opacity-70"
                   >
                     {item.label}
                   </Link>
@@ -83,9 +83,9 @@ export function SiteHeader() {
             <>
               {menuButton}
               <Link href="/" className="absolute left-1/2 -translate-x-1/2 text-ink">
-                <Wordmark className="h-[42px] w-auto max-sm:h-[26px]" />
+                <Wordmark className="h-8 w-auto max-sm:h-6" />
               </Link>
-              <div className="max-sm:invisible">{contactButton}</div>
+              <div className="max-sm:hidden">{contactButton}</div>
             </>
           )}
         </Container>
@@ -96,36 +96,36 @@ export function SiteHeader() {
         className={`fixed inset-0 z-50 overflow-y-auto bg-lavender text-ink transition-opacity duration-200 ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
-        aria-hidden={!open}
+        inert={!open}
       >
         <Container className="relative">
-          <div className="flex h-[118px] items-center justify-between px-[27px] max-lg:h-[88px] max-lg:px-0">
+          <div className="flex h-24 items-center">
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-[27px] text-[18px] leading-none"
+              className="flex cursor-pointer items-center gap-4"
               aria-label="Close menu"
             >
-              <CloseIcon className="size-[37px]" />
+              <CloseIcon className="size-7" />
               close
             </button>
             <Link
               href="/"
               onClick={() => setOpen(false)}
-              className="absolute left-1/2 top-[30px] -translate-x-1/2 max-lg:top-[16px]"
+              className="absolute left-1/2 top-[26px] -translate-x-1/2"
               aria-label="Quantum Care — home"
             >
-              <QMark className="h-[57px] w-[44px]" />
+              <QMark className="h-11 w-auto" />
             </Link>
           </div>
-          <nav aria-label="Menu" className="mt-[183px] px-[12px] pb-16 max-lg:mt-16 max-lg:px-0">
-            <ul className="border-t-[8px] border-cream">
+          <nav aria-label="Menu" className="pb-16 pt-[clamp(2rem,10svh,7rem)]">
+            <ul className="border-t-[6px] border-cream">
               {menuNav.map((item) => (
-                <li key={item.href} className="border-b-[8px] border-cream">
+                <li key={item.href} className="border-b-[6px] border-cream">
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block pb-[7px] pt-[18px] font-serif text-[clamp(40px,5.3vw,80px)] leading-none transition-opacity hover:opacity-70"
+                    className="block py-3 font-serif text-display transition-opacity hover:opacity-70"
                   >
                     {item.label}
                   </Link>
@@ -135,7 +135,7 @@ export function SiteHeader() {
             <Link
               href={menuSecondary.href}
               onClick={() => setOpen(false)}
-              className="mt-[31px] inline-block text-[30px] font-bold leading-none hover:opacity-70 max-sm:text-[22px]"
+              className="mt-6 inline-block text-lead font-bold hover:opacity-70"
             >
               {menuSecondary.label}
             </Link>

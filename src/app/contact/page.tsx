@@ -21,7 +21,7 @@ export default function ContactPage() {
         body={contact.faq.body}
         buttonLabel={contact.faq.buttonLabel}
         href={contact.faq.href}
-        className="mt-[89px] max-lg:mt-20"
+        className="mt-section"
       />
     </>
   );

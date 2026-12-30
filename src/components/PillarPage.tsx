@@ -26,10 +26,9 @@ export function PillarPage({ pillar, children }: { pillar: Pillar; children?: Re
       <ProcessSection steps={pillar.process ?? site.process} />
       <ClientsSection audiences={pillar.audiences} />
       {pillar.faqs && pillar.faqs.length > 0 && (
-        <FaqSection groups={[{ items: pillar.faqs }]} className="mt-[0px]" />
+        <FaqSection groups={[{ items: pillar.faqs }]} />
       )}
       <OtherServices pillars={others} />
-      <div className="h-[154px] max-lg:h-20" />
     </>
   );
 }

@@ -1,10 +1,6 @@
 import type { ReactNode } from "react";
 
-/**
- * Page-width wrapper: the mockup's 1512px canvas. The designer's frame uses a
- * 40px left gutter and a 22px right gutter (content spans 40 → 1490); we keep
- * that at desktop width and fall back to symmetric gutters on smaller screens.
- */
+/** Page-width wrapper: centred, with the same `edge` padding on both sides. */
 export function Container({
   children,
   className = "",
@@ -17,10 +13,7 @@ export function Container({
   id?: string;
 }) {
   return (
-    <Tag
-      id={id}
-      className={`mx-auto w-full max-w-(--container-site) pl-gutter pr-[22px] max-lg:pr-gutter ${className}`}
-    >
+    <Tag id={id} className={`w-full px-edge ${className}`}>
       {children}
     </Tag>
   );

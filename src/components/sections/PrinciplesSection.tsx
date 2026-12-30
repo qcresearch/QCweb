@@ -20,22 +20,20 @@ export function PrinciplesSection({
 }) {
   const rule = band ? "border-cream" : "border-purple";
   return (
-    <section className={`${band ? "bg-sand" : ""} ${className}`}>
-      <Container className="grid grid-cols-[603px_1fr] pb-[60px] pt-[90px] max-lg:grid-cols-1 max-lg:gap-10 max-lg:py-16">
+    <section className={`${band ? "bg-sand py-band" : ""} ${className}`}>
+      <Container className="grid gap-10 lg:grid-cols-[2fr_3fr]">
         <div>
-          <Eyebrow size={18}>{eyebrow}</Eyebrow>
-          <SerifHeading text={title} size={60} className="mt-[10px]" />
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <SerifHeading text={title} className="mt-2" />
         </div>
-        <dl className={`border-t-[8px] ${rule}`}>
+        <dl className={`border-t-[6px] ${rule}`}>
           {principles.map((p) => (
             <div
               key={p.title}
-              className={`grid grid-cols-[442px_1fr] border-b-[8px] pb-[24px] pt-[18px] last:border-b-0 max-md:grid-cols-1 max-md:gap-2 ${rule}`}
+              className={`grid gap-x-8 gap-y-2 border-b-[6px] pb-6 pt-4 last:border-b-0 last:pb-0 md:grid-cols-2 ${rule}`}
             >
-              <dt className="pr-6 text-[26px] font-bold leading-[33px] max-sm:text-[22px] max-sm:leading-[28px]">
-                {p.title}
-              </dt>
-              <dd className="text-[18px] leading-[22px]">{p.description}</dd>
+              <dt className="text-lead font-bold">{p.title}</dt>
+              <dd className="md:pt-1">{p.description}</dd>
             </div>
           ))}
         </dl>

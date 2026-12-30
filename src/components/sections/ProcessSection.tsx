@@ -17,31 +17,29 @@ export function ProcessSection({
   note?: string;
 }) {
   return (
-    <section className="pt-[227px] max-lg:pt-20">
-      <Container className="flex items-center justify-between gap-10 max-lg:flex-col max-lg:items-start">
+    <section className="pt-section">
+      <Container className="grid items-end gap-y-6 lg:grid-cols-2">
         <div>
-          <Eyebrow size={18}>{eyebrow}</Eyebrow>
-          <SerifHeading text={title} size={60} className="mt-[10px]" />
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <SerifHeading text={title} className="mt-2" />
         </div>
-        <SideNote className="mr-[170px] max-xl:mr-0">{note}</SideNote>
+        <SideNote className="lg:pl-gutter">{note}</SideNote>
       </Container>
-      <ol className="mt-[108px] grid grid-cols-2 max-lg:mt-12 max-md:grid-cols-1">
+      <ol className="mt-10 grid md:grid-cols-2">
         {steps.map((step, i) => (
           <li
             key={step.title}
-            className={`grid min-h-[386px] grid-cols-[395px_1fr] pb-[40px] pt-[24px] text-ink max-lg:grid-cols-1 max-lg:gap-6 max-lg:px-8 max-lg:py-10 max-sm:px-5 ${tones[i % tones.length]}`}
+            className={`grid gap-x-6 gap-y-4 px-edge py-8 text-ink md:min-h-[260px] md:odd:pr-gutter md:even:pl-gutter lg:grid-cols-2 ${tones[i % tones.length]}`}
           >
-            <div className="pl-[62px] max-lg:pl-0">
-              <span className="block text-[100px] font-bold leading-none text-purple max-sm:text-[64px]">
+            <div>
+              <span className="block text-display font-bold text-purple">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-[4px] max-w-[300px] text-[45px] font-bold leading-none text-cream max-sm:text-[32px]">
+              <h3 className="mt-1 max-w-[9em] text-heading font-bold tracking-[-0.01em] text-card-title">
                 {step.title}
               </h3>
             </div>
-            <p className="max-w-[330px] pr-gutter pt-[167px] text-[20px] leading-[25px] max-lg:max-w-none max-lg:pr-0 max-lg:pt-0">
-              {step.description}
-            </p>
+            <p className="max-w-[24em] lg:self-end">{step.description}</p>
           </li>
         ))}
       </ol>

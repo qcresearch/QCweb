@@ -11,7 +11,7 @@ guessed except the font names:
 | Item | Source | Where it lives now |
 |---|---|---|
 | Palette (cream `#FDFBF1`, ink `#282626`, purple `#665CAD`, lavender `#BBB2FF`, sand `#E1DAC0`, grey `#BBBBBB`) | SVG fills | `src/app/globals.css` `@theme` |
-| Type sizes (100 / 80 / 60 / 45 / 30 / 26 / 22 / 20 / 18 / 15 px) and line-heights | PDF text objects | component classes (pixel values) |
+| Type sizes (100 / 80 / 60 / 45 / 30 / 26 / 22 / 20 / 18 / 15 px) and line-heights | PDF text objects | harmonised into the `globals.css` type scale |
 | Layout grid: 1512 canvas, 40 px left / 22 px right gutter, 471-wide cards, 8 px rules, 50 % cream insets | SVG rects | `Container`, section components |
 | Wordmark, Q mark, ↗ / → arrows, hamburger, ×, + / − | SVG paths | `src/components/brand/` |
 | Two gradient images | embedded JPEGs | `public/images/` |
@@ -60,11 +60,11 @@ Display" first, so a machine that has them installed shows the real faces.
 
 ## Still missing from the design
 
-- [ ] **Icons for "Typical clients"** (five grey circles are placeholders in
-      the mockup and on the site).
+- [ ] **Icons for "Typical clients"** (grey placeholders in the mockup, gradient
+      discs on the site).
 - [ ] **Higher-resolution gradient images** — the embedded JPEGs are 337 × 597
-      and 736 × 1194 px; they are blurry by design but will look soft on
-      large retina screens. 2× exports (≈ 1800 px wide) would be ideal.
+      and 736 × 1194 px. The animation smooths them and redraws the grain, so
+      this only affects visitors who see the still image.
 - [ ] **Mobile layout.** No mobile mockup was provided; the responsive
       behaviour (stacking, type clamping, full-screen menu on all pages) was
       decided in code. Worth a review on a phone.
@@ -74,11 +74,17 @@ Display" first, so a machine that has them installed shows the real faces.
 
 ## Deviations from the mockup (deliberate)
 
+- **Harmonised sizes and margins** (2026-12-29, owner's request): six fluid
+  type sizes instead of ten fixed ones, equal side margins instead of 40/22 px,
+  one vertical rhythm.
+- **Moving gradients**: the three gradient images are animated.
+- **Card titles are purple**, not cream (cream on sand is about 1.4:1).
+- **"Typical clients" discs** show the warm gradient instead of flat grey,
+  until real icons arrive.
+- **Carousel arrows** sit next to the title instead of covering the card text.
+
 - Header button reads "contact" on every page (the mockup has "contact" on
   HOME and "contacts" on inner pages).
 - The FAQ eyebrow "Does another users already asked…" was corrected to
   "Has someone already asked what you are looking for?".
 - Section eyebrows that were placeholders ("LOREM IPSUM") read "Services".
-- Cards keep the mockup's 471 px width; long titles (e.g. DataPermit EU) may
-  wrap differently because the mockup used the same placeholder text in every
-  card.

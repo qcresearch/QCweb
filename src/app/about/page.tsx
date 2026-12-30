@@ -19,9 +19,9 @@ export default function AboutPage() {
       <PrinciplesSection
         eyebrow={about.principles.eyebrow}
         title={about.principles.title}
-        className="mt-[87px] max-lg:mt-8"
+        className="mt-section"
       />
-      <FaqSection groups={[{ items: generalFaqs }]} className="mt-[40px]" />
+      <FaqSection groups={[{ items: generalFaqs }]} className="mt-section" />
     </>
   );
 }

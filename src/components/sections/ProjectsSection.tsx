@@ -20,53 +20,43 @@ export function ProjectsSection({
   className?: string;
 }) {
   return (
-    <Container as="section" className={`pt-[155px] max-lg:pt-20 ${className}`} id="projects">
-      <div className="flex items-end justify-between gap-10 max-lg:flex-col max-lg:items-start">
-        <div>
-          <Eyebrow size={26} className="max-sm:text-[18px]">
-            {eyebrow}
-          </Eyebrow>
-          <SerifHeading text={title} size={80} className="mt-[25px]" />
+    <Container as="section" className={`pt-section ${className}`} id="projects">
+      <div className="grid items-end gap-x-4 gap-y-6 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <SerifHeading text={title} className="mt-2" />
         </div>
-        <SideNote className="mb-[3px] mr-[150px] max-xl:mr-0">{note}</SideNote>
+        <SideNote>{note}</SideNote>
       </div>
-      <ul className="mt-[50px] grid grid-cols-3 gap-[18px] max-lg:grid-cols-1">
+      <ul className="mt-10 grid gap-4 lg:grid-cols-3">
         {items.map((p) => (
-          <li key={p.slug}>
-            <ProjectCard project={p} />
-          </li>
+          <ProjectCard key={p.slug} project={p} />
         ))}
       </ul>
     </Container>
   );
 }
 
+/** Rows are shared with the neighbouring cards (subgrid), as in PillarCard. */
 function ProjectCard({ project: p }: { project: Project }) {
   return (
-    <article className="relative flex min-h-[626px] flex-col bg-lavender p-[32px] pb-[35px] pt-[42px] text-ink max-sm:min-h-0">
-      <span className="absolute right-[19px] top-[17px] rounded-pill bg-cream/50 px-[12px] text-[15px] font-bold leading-[29px]">
+    <li className="relative row-span-5 grid grid-rows-subgrid gap-y-0 bg-lavender p-[clamp(1.25rem,1.9vw,1.75rem)] text-ink">
+      <span className="absolute right-4 top-4 rounded-full bg-cream/50 px-3 py-0.5 text-small">
         {projectStatusLabel[p.status]}
       </span>
-      <h3 className="pr-[90px] text-[45px] font-bold leading-none tracking-[-0.01em] text-cream max-sm:text-[34px]">
-        {p.name}
-      </h3>
-      <p className="mt-[8px] max-w-[330px] text-[26px] font-bold leading-[33px] max-sm:text-[22px] max-sm:leading-[28px]">
-        {p.tagline}
-      </p>
-      <p className="mt-[70px] text-[20px] leading-[24px] max-sm:mt-8">{p.description}</p>
-      <ul className="mt-[50px] flex flex-wrap gap-x-[6px] gap-y-[7px]">
+      <h3 className="mt-7 text-heading font-bold tracking-[-0.01em] text-card-title">{p.name}</h3>
+      <p className="mt-2 max-w-[19em] text-lead font-bold">{p.tagline}</p>
+      <p className="mt-8 font-normal">{p.description}</p>
+      <ul className="mt-8 flex flex-wrap content-start gap-1.5">
         {p.tags.map((t) => (
-          <li
-            key={t}
-            className="rounded-pill bg-purple px-[12px] text-[15px] font-bold leading-[29px] text-cream"
-          >
+          <li key={t} className="rounded-full bg-purple px-3 py-0.5 text-small text-cream">
             {t}
           </li>
         ))}
       </ul>
-      <div className="mt-auto pt-[18px]">
+      <div className="mt-6">
         <LineButton href={p.repoUrl}>{home.building.buttonLabel}</LineButton>
       </div>
-    </article>
+    </li>
   );
 }

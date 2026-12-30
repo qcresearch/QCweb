@@ -6,14 +6,15 @@ import { ArrowRight } from "@/components/brand/icons";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, SerifHeading, toneClass } from "@/components/ui/Text";
 
-const CARD_WIDTH = 504;
-const CARD_GAP = 30;
 const tones: Tone[] = ["sand", "lavender", "dark"];
 
+/** Translucent list background per card tone, as in the mockup. */
+const insets = ["bg-cream/50", "bg-purple/40", "bg-cream/50"];
+
 /**
- * "What we offer": a horizontal carousel of 504px cards (sand → lavender →
- * dark, repeating) with a "next" control, as in the mockup. Scrolls natively
- * (touch / trackpad) and snaps to cards.
+ * "What we offer": a horizontal carousel of cards (sand → lavender → dark,
+ * repeating). Scrolls natively (touch / trackpad), snaps to cards, and has
+ * previous / next buttons next to the title.
  */
 export function OfferSection({
   eyebrow,
@@ -26,60 +27,69 @@ export function OfferSection({
 }) {
   const track = useRef<HTMLUListElement>(null);
 
-  function next() {
-    const el = track.current;
-    if (!el) return;
-    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
-    el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + CARD_WIDTH + CARD_GAP, behavior: "smooth" });
+  function step(direction: 1 | -1) {
+    const [first, second] = track.current!.children as unknown as HTMLElement[];
+    track.current!.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) });
   }
 
   return (
-    <section id="services" className="pt-[184px] max-lg:pt-20">
-      <Container>
-        <Eyebrow size={18}>{eyebrow}</Eyebrow>
-        <SerifHeading text={title} size={60} className="mt-[10px]" />
+    <section id="services" className="pt-section">
+      <Container className="flex items-end justify-between gap-6">
+        <div>
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <SerifHeading text={title} className="mt-2" />
+        </div>
+        {/* Three cards fit side by side on desktop, so there is nothing to scroll. */}
+        <div className={`flex gap-1.5 ${groups.length > 3 ? "" : "lg:hidden"}`}>
+          <StepButton label="Previous services" onClick={() => step(-1)} flip />
+          <StepButton label="Next services" onClick={() => step(1)} />
+        </div>
       </Container>
-      <div className="relative">
-        <ul
-          ref={track}
-          className="scrollbar-none mt-[71px] flex snap-x snap-mandatory gap-[30px] overflow-x-auto scroll-smooth px-gutter max-lg:mt-10"
-          style={{ scrollPaddingLeft: "var(--spacing-gutter)" }}
-        >
-          {groups.map((g, i) => (
-            <li
-              key={g.title}
-              className={`flex w-[504px] shrink-0 snap-start flex-col px-[33px] pb-[26px] pt-[32px] max-sm:w-[86vw] max-sm:px-6 ${toneClass[tones[i % tones.length]]}`}
+      <ul
+        ref={track}
+        className="scrollbar-none mt-10 flex snap-x snap-mandatory scroll-px-edge gap-4 overflow-x-auto scroll-smooth px-edge motion-reduce:scroll-auto"
+      >
+        {groups.map((g, i) => (
+          <li
+            key={g.title}
+            className={`flex w-[clamp(290px,30vw,440px)] shrink-0 grow snap-start flex-col p-[clamp(1.25rem,1.9vw,1.75rem)] ${toneClass[tones[i % tones.length]]}`}
+          >
+            <h3 className="min-h-[3.4em] text-balance text-center font-serif text-title">{g.title}</h3>
+            <ul
+              className={`mt-6 rounded-inset px-5 py-4 text-small text-ink ${insets[i % insets.length]}`}
             >
-              <h3 className="flex min-h-[278px] items-start justify-center text-center font-serif text-[60px] leading-none max-sm:min-h-0 max-sm:text-[40px]">
-                {g.title}
-              </h3>
-              <ul
-                className={`rounded-inset py-[17px] pl-[27px] pr-[24px] text-[15px] font-medium leading-[23px] max-sm:mt-8 ${
-                  tones[i % tones.length] === "lavender" ? "bg-purple text-cream" : "bg-cream text-ink"
-                }`}
-              >
-                {g.items.map((item) => (
-                  <li key={item} className="flex gap-[10px]">
-                    <span aria-hidden="true">•</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-[30px] text-[18px] leading-[22px]">{g.description}</p>
-            </li>
-          ))}
-          {/* trailing space so the last card can snap fully into view */}
-          <li aria-hidden="true" className="w-[10px] shrink-0" />
-        </ul>
-        <button
-          type="button"
-          onClick={next}
-          aria-label="Show next service"
-          className="absolute right-[22px] top-[342px] flex h-[61px] w-[91px] items-center justify-center bg-ink text-lavender transition-opacity hover:opacity-90 max-lg:static max-lg:ml-auto max-lg:mr-gutter max-lg:mt-4 max-sm:h-[48px] max-sm:w-[64px]"
-        >
-          <ArrowRight className="h-10 w-[41px]" />
-        </button>
-      </div>
+              {g.items.map((item) => (
+                <li key={item} className="flex gap-2.5">
+                  <span aria-hidden="true">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto pt-6">{g.description}</p>
+          </li>
+        ))}
+      </ul>
     </section>
+  );
+}
+
+function StepButton({
+  label,
+  onClick,
+  flip = false,
+}: {
+  label: string;
+  onClick: () => void;
+  flip?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className="flex h-11 w-16 cursor-pointer items-center justify-center bg-ink text-lavender transition-opacity hover:opacity-80"
+    >
+      <ArrowRight className={`size-6 ${flip ? "rotate-180" : ""}`} />
+    </button>
   );
 }

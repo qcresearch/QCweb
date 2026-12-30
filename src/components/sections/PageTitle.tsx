@@ -4,10 +4,10 @@ import { SerifHeading } from "@/components/ui/Text";
 /** Centred page title + lede used by About, Contacts, FAQ, Privacy, Legal. */
 export function PageTitle({ title, lede }: { title: string; lede?: string }) {
   return (
-    <Container as="section" className="pt-[224px] text-center max-lg:pt-20 max-sm:pt-12">
-      <SerifHeading as="h1" text={title} size={80} />
+    <Container as="section" className="pt-section text-center">
+      <SerifHeading as="h1" text={title} size="display" />
       {lede && (
-        <p className="mx-auto mt-[44px] max-w-[760px] text-[30px] leading-[37px] max-sm:mt-6 max-sm:text-[20px] max-sm:leading-[27px]">
+        <p className="mx-auto mt-6 max-w-[32em] text-balance text-lead">
           {lede.split("\n").map((line, i, arr) => (
             <span key={i}>
               {line}

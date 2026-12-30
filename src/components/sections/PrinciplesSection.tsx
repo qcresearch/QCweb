@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow, SerifHeading } from "@/components/ui/Text";
 
 /**
- * "Principles we do not negotiate on": title above a ruled list in two
+ * "How we work" (principles): title above a ruled list in two
  * columns. Home renders it as a sand band with cream rules; About renders it
  * on the page background with purple rules.
  */

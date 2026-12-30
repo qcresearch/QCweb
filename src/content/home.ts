@@ -15,18 +15,18 @@ export const home = {
     buttonLabel: "Learn more",
   },
   principles: {
-    eyebrow: "How we work",
-    title: "Principles we do not\nnegotiate on",
+    eyebrow: "Principles",
+    title: "How we work",
   },
   building: {
     eyebrow: "Research & tools",
     title: "What we\nare building",
-    note: "Open-source tools for clinical-research teams, born from our own work. Every project links to its public repository.",
+    note: "Open-source tools that came out of our own work. The code is on GitHub.",
     buttonLabel: "GitHub repository",
   },
   cta: {
-    heading: "Let's talk about your project",
-    body: "A short call is usually enough to tell whether and how we can help. No commitment, no sales pitch.",
+    heading: "Tell us about your project",
+    body: "The first call is free. We will tell you whether we can help, and how.",
     buttonLabel: "Get in touch",
     mailSubject: "Enquiry",
   },

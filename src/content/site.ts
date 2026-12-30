@@ -17,7 +17,7 @@ export const site: SiteConfig = {
   legalName: "Quantum Care S.r.l.s.",
   tagline: "Methodology, statistics and evidence for clinical research",
   description:
-    "Quantum Care is an independent consultancy supporting clinical research: study design and biostatistics, evidence synthesis and guideline methodology, and research tools that automate the repetitive parts of the work.",
+    "Quantum Care is an independent consultancy for clinical research. We design studies, analyse data, carry out reviews, support clinical guidelines and build software for research teams.",
   // TODO: replace with the final domain (no trailing slash).
   url: "https://quantumcare.example",
   locale: "en",
@@ -28,24 +28,24 @@ export const site: SiteConfig = {
   location: "Umbria, Italy",
   process: [
     {
-      title: "Discovery call",
+      title: "First call",
       description:
-        "A short conversation to understand the research question, the stage of the project, constraints and timelines. Free, no commitment.",
+        "We talk about the research question, where the project stands and when you need the results.",
     },
     {
-      title: "Scoping and proposal",
+      title: "Proposal",
       description:
-        "We write down what will be delivered, by when and at what cost, and we flag the methodological risks we already see.",
+        "You receive a written proposal with the deliverables, the timeline and the cost. If we already see problems with the method, we tell you now.",
     },
     {
-      title: "Work with checkpoints",
+      title: "Work in stages",
       description:
-        "We work in short, reviewable increments. You see intermediate results early — a draft sample-size memo, a screening sample, an analysis mock-up — so nothing arrives as a surprise.",
+        "We share drafts and first results along the way, so you can comment before the work is finished.",
     },
     {
-      title: "Deliverables and handover",
+      title: "Delivery",
       description:
-        "Documents, code and data dictionaries are delivered in a form your team can re-run and build on. We remain available for questions, reviewer responses and follow-up analyses.",
+        "You receive the documents and the code, ready for your team to use. We remain available for questions, replies to reviewers and further analyses.",
     },
   ],
   legal: {

@@ -11,7 +11,7 @@ export function SiteFooter() {
     <footer className="bg-ink text-cream">
       <Container className="pb-6 pt-10">
         <div className="flex items-end gap-3">
-          <Link href="/" aria-label="Quantum Care — home" className="shrink-0">
+          <Link href="/" aria-label="Quantum Care, home" className="shrink-0">
             <QMark className="h-11 w-auto" />
           </Link>
           <div className="h-[6px] flex-1 bg-cream" />

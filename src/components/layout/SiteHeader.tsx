@@ -59,7 +59,7 @@ export function SiteHeader() {
         <Container className="flex h-24 items-center justify-between">
           {isHome ? (
             <>
-              <Link href="/" aria-label="Quantum Care — home" className="text-ink">
+              <Link href="/" aria-label="Quantum Care, home" className="text-ink">
                 <QMark className="h-11 w-auto" />
               </Link>
               <nav aria-label="Main" className="flex items-center gap-[clamp(1.5rem,3vw,3rem)] max-lg:hidden">
@@ -113,7 +113,7 @@ export function SiteHeader() {
               href="/"
               onClick={() => setOpen(false)}
               className="absolute left-1/2 top-[26px] -translate-x-1/2"
-              aria-label="Quantum Care — home"
+              aria-label="Quantum Care, home"
             >
               <QMark className="h-11 w-auto" />
             </Link>

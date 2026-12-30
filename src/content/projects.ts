@@ -11,9 +11,9 @@ export const projects: Project[] = [
   {
     slug: "trialscope",
     name: "TrialScope",
-    tagline: "A protocol-feasibility simulator for clinical-research teams.",
+    tagline: "See how eligibility criteria affect recruitment.",
     description:
-      "Apply a study's eligibility criteria to a synthetic cohort one criterion at a time and see exactly where the candidate population goes — before recruitment begins. Built to show why criterion-by-criterion reasoning misleads, and to make feasibility discussions concrete.",
+      "Applies the eligibility criteria of a study to a synthetic cohort, one at a time, and shows how many candidates are left. It helps to discuss feasibility before recruitment starts.",
     repoUrl: "https://github.com/qcresearch/TrialScope",
     status: "active",
     tags: ["feasibility", "trial design", "simulation", "synthetic data"],
@@ -22,9 +22,9 @@ export const projects: Project[] = [
   {
     slug: "harmonizerx",
     name: "HarmonizeRx",
-    tagline: "AI-assisted harmonisation of research datasets — with the reviewer in charge.",
+    tagline: "Combine two research datasets, with help from AI.",
     description:
-      "Compares two research datasets, profiles every column, proposes variable mappings with the evidence behind each one, surfaces the conflicts that would corrupt a pooled analysis, and produces a harmonisation plan with an append-only record of every decision. Runs entirely in the browser.",
+      "Compares two datasets, suggests how to match the variables and flags conflicts. A reviewer decides, and each decision is recorded. It runs in the browser.",
     repoUrl: "https://github.com/qcresearch/HarmonizeRx",
     status: "active",
     tags: ["data harmonisation", "FAIR", "pooled analysis", "LLM-assisted"],
@@ -33,9 +33,9 @@ export const projects: Project[] = [
   {
     slug: "datapermit-eu",
     name: "DataPermit EU",
-    tagline: "A research-data discovery and access-application workspace, inspired by the European Health Data Space.",
+    tagline: "Find health data and prepare an access request.",
     description:
-      "A design prototype exploring how a researcher could discover secondary-use health datasets, assess their fit, and prepare a data-access application — with the requirements of each access body made explicit. Independent and fictional: not affiliated with the EHDS or any data-access body.",
+      "A prototype inspired by the European Health Data Space (EHDS). It explores how a researcher could find datasets and apply to use them. The content is fictional, and we are not affiliated with the EHDS or any data-access body.",
     repoUrl: "https://github.com/qcresearch/DataPermitEU",
     status: "prototype",
     tags: ["secondary use", "EHDS", "data access", "prototype"],

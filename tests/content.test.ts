@@ -4,6 +4,8 @@ import { pillars, getPillar } from "@/content/pillars";
 import { projects } from "@/content/projects";
 import { principles } from "@/content/principles";
 import { about } from "@/content/about";
+import { contact } from "@/content/contact";
+import { home } from "@/content/home";
 import { allFaqs } from "@/content/faq";
 import { mainNav, menuNav, footerColumns, contactNav, menuSecondary } from "@/content/nav";
 import { site } from "@/content/site";
@@ -89,6 +91,16 @@ describe("about and faq", () => {
 
   it("has at least one question in every FAQ group", () => {
     for (const g of allFaqs) expect(g.items.length).toBeGreaterThan(0);
+  });
+});
+
+describe("tone of voice", () => {
+  it("has no long dashes and only short lists", () => {
+    expect(JSON.stringify([pillars, projects, principles, about, allFaqs, home, contact, site])).not.toMatch(/[—–]/);
+    for (const s of pillars.flatMap((p) => p.services)) {
+      expect(s.items.length).toBeLessThanOrEqual(5);
+      for (const item of s.items) expect(item.length).toBeLessThanOrEqual(60);
+    }
   });
 });
 

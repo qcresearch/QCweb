@@ -1,10 +1,10 @@
 /** Contact page copy. Addresses and social links come from site.ts. */
 export const contact = {
   title: "Contacts",
-  lede: "Write a few lines about the question,\nthe stage you are at and any deadline.\nWe reply within two working days.",
+  lede: "Tell us about your question, where the project stands\nand any deadline. We reply within two working days.",
   form: {
     title: "Write to us",
-    note: "Tell us what you are working on. Please leave out patient data and other health data.",
+    note: "Please leave out patient data and other health data.",
     name: "Name",
     email: "E-mail",
     topic: "What is it about?",
@@ -19,7 +19,7 @@ export const contact = {
   },
   faq: {
     heading: "Do you have a specific question?",
-    body: "Have you already checked it is not under our most frequently asked questions?",
+    body: "The answer may already be among our frequently asked questions.",
     buttonLabel: "Check our FAQ",
     href: "/faq/",
   },

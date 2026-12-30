@@ -11,7 +11,7 @@ export function OtherServices({ pillars }: { pillars: Pillar[] }) {
       <div>
         <Eyebrow>Services</Eyebrow>
         <SerifHeading text={"Are you\nlooking for\nsomething else?"} className="mt-2" />
-        <p className="mt-5 text-lead">Discover what else we offer.</p>
+        <p className="mt-5 text-lead">These are our other services.</p>
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:col-span-2">
         {pillars.map((p) => (

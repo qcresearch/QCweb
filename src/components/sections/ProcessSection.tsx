@@ -3,14 +3,14 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow, SerifHeading, SideNote } from "@/components/ui/Text";
 
 /**
- * "How an engagement works": numbered blocks, all steps in one row on desktop
+ * "How a project works": numbered blocks, all steps in one row on desktop
  * (number, title and text line up across the row), stacked below.
  */
 export function ProcessSection({
   steps,
   eyebrow = "Process",
-  title = "How an engagement\nworks",
-  note = "The same steps for every engagement. The first one is free and commits you to nothing.",
+  title = "How a project works",
+  note = "The first call is free.",
 }: {
   steps: ProcessStep[];
   eyebrow?: string;

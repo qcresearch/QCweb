@@ -17,7 +17,7 @@ export default function Page() {
       <ProjectsSection
         eyebrow="Projects"
         title={"Current\nprojects"}
-        note="Every project links to its public repository. Status reflects where the work stands today; prototypes are design explorations, not products."
+        note="The code is on GitHub. Prototypes are experiments and are not finished products."
       />
     </PillarPage>
   );

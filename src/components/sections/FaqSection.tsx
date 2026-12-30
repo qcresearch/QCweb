@@ -6,7 +6,8 @@ import { Eyebrow, SerifHeading } from "@/components/ui/Text";
 
 /**
  * FAQ accordion on a grey band. Native <details>/<summary> so it works
- * without JavaScript; the + / − icons swap with CSS.
+ * without JavaScript; the + / − icons swap with CSS. One group: title on the
+ * left, questions on the right. Several groups: title above, two columns.
  */
 export function FaqSection({
   groups,
@@ -19,14 +20,15 @@ export function FaqSection({
   title?: string;
   className?: string;
 }) {
+  const several = groups.length > 1;
   return (
     <section className={`bg-grey text-ink ${className}`}>
-      <Container className="py-section">
-        <div className="text-center">
+      <Container className={`py-band ${several ? "" : "grid gap-x-16 gap-y-8 lg:grid-cols-[2fr_3fr]"}`}>
+        <div className={several ? "text-center" : ""}>
           <Eyebrow>{eyebrow}</Eyebrow>
           <SerifHeading text={title} className="mt-2" />
         </div>
-        <div className="mx-auto mt-12 max-w-[800px] space-y-8">
+        <div className={several ? "mt-10 grid items-start gap-x-4 gap-y-8 lg:grid-cols-2" : ""}>
           {groups.map(({ group, items }) => (
             <div key={group ?? "faq"}>
               {group && <Eyebrow className="mb-3">{group}</Eyebrow>}

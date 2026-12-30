@@ -77,6 +77,11 @@ Display" first, so a machine that has them installed shows the real faces.
 - **Harmonised sizes and margins** (2026-12-29, owner's request): six fluid
   type sizes instead of ten fixed ones, equal side margins instead of 40/22 px,
   one vertical rhythm.
+- **Tighter layout** (2026-12-30, owner's request, about 15–30% shorter pages):
+  half-height service heroes; principles in two columns with the title above;
+  FAQ title beside the questions; process steps in one row instead of 2 × 2;
+  shorter About tiles; short cards under "something else"; contacts beside the
+  form, without the three "where to start" cards (the form asks for the area).
 - **Moving gradients**: the three gradient images are animated.
 - **Card titles are purple**, not cream (cream on sand is about 1.4:1).
 - **"Typical clients" discs** show the warm gradient instead of flat grey,

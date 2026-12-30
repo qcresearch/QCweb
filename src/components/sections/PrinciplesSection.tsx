@@ -3,9 +3,9 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow, SerifHeading } from "@/components/ui/Text";
 
 /**
- * "Principles we do not negotiate on": title on the left, a ruled list on the
- * right. Home renders it as a sand band with cream rules; About renders it on
- * the page background with purple rules.
+ * "Principles we do not negotiate on": title above a ruled list in two
+ * columns. Home renders it as a sand band with cream rules; About renders it
+ * on the page background with purple rules.
  */
 export function PrinciplesSection({
   eyebrow,
@@ -21,19 +21,14 @@ export function PrinciplesSection({
   const rule = band ? "border-cream" : "border-purple";
   return (
     <section className={`${band ? "bg-sand py-band" : ""} ${className}`}>
-      <Container className="grid gap-10 lg:grid-cols-[2fr_3fr]">
-        <div>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <SerifHeading text={title} className="mt-2" />
-        </div>
-        <dl className={`border-t-[6px] ${rule}`}>
+      <Container>
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <SerifHeading text={title} className="mt-2" />
+        <dl className="mt-8 grid gap-x-4 gap-y-6 lg:grid-cols-2">
           {principles.map((p) => (
-            <div
-              key={p.title}
-              className={`grid gap-x-8 gap-y-2 border-b-[6px] pb-6 pt-4 last:border-b-0 last:pb-0 md:grid-cols-2 ${rule}`}
-            >
+            <div key={p.title} className={`border-t-[6px] pt-4 ${rule}`}>
               <dt className="text-lead font-bold">{p.title}</dt>
-              <dd className="md:pt-1">{p.description}</dd>
+              <dd className="mt-2 max-w-[38em]">{p.description}</dd>
             </div>
           ))}
         </dl>

@@ -45,7 +45,6 @@ describe("pillars", () => {
       expect(p.services.length).toBeGreaterThanOrEqual(3);
       // Typical clients row is designed for five entries
       expect(p.audiences.length).toBe(5);
-      expect(p.cta.buttonLabel.length).toBeGreaterThan(0);
       expect(p.seoDescription.length).toBeLessThanOrEqual(160);
       for (const group of p.services) {
         expect(group.items.length).toBeGreaterThan(0);
@@ -98,7 +97,6 @@ describe("site config", () => {
     expect(site.name).toBe("Quantum Care");
     expect(site.url).toMatch(/^https:\/\//);
     expect(site.url.endsWith("/")).toBe(false);
-    // The process grid is a 2 × 2 layout.
     expect(site.process.length).toBe(4);
     expect(principles.length).toBe(6);
   });

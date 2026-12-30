@@ -17,22 +17,20 @@ export function ClientsSection({
       <Container className="py-band text-center">
         <Eyebrow>{eyebrow}</Eyebrow>
         <SerifHeading text={title} className="mt-2" />
-        <ul className="mt-12 flex flex-wrap justify-center gap-x-4 gap-y-10">
+        <ul className="mt-8 flex flex-wrap justify-center gap-4 sm:gap-y-8">
           {audiences.map((a, i) => (
-            <li key={a} className="flex w-[calc(50%-0.5rem)] flex-col items-center sm:w-[calc(33%-1rem)] lg:w-[calc(20%-1rem)]">
+            <li key={a} className="flex w-full items-center gap-4 text-left sm:flex-col sm:text-center sm:w-[calc(33%-1rem)] lg:w-[calc(20%-1rem)]">
               {/* Grey icon placeholders in the mockup; replace with real icons when available. */}
               <span
                 aria-hidden="true"
-                className="block size-[88px] rounded-full bg-[length:170%] motion-safe:animate-drift"
+                className="block size-12 shrink-0 rounded-full sm:size-[88px] bg-[length:170%] motion-safe:animate-drift"
                 style={{
                   backgroundImage: `url(${asset("/images/gradient-warm.jpg")})`,
                   backgroundPosition: `${i * 25}% ${10 + i * 20}%`,
                   animationDelay: `${i * -5}s`,
                 }}
               />
-              <p className="mt-5 max-w-[13em]">
-                {a}
-              </p>
+              <p className="sm:max-w-[13em]">{a}</p>
             </li>
           ))}
         </ul>

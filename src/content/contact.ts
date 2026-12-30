@@ -17,10 +17,6 @@ export const contact = {
     sent: "Thank you, your message has been sent. We will reply by e-mail.",
     failed: "Your message could not be sent. Please try again or write to",
   },
-  start: {
-    title: "You don't know\nfrom where to start?",
-    note: "Pick the area closest to your question. Each button opens an e-mail with the subject already filled in; we take it from there.",
-  },
   faq: {
     heading: "Do you have a specific question?",
     body: "Have you already checked it is not under our most frequently asked questions?",

@@ -30,7 +30,7 @@ and candidates.
 /evidence-synthesis/   Pillar 2 — Evidence synthesis, consensus & guidelines
 /research/             Pillar 3 — Research & tools (incl. project cards → GitHub)
 /about/                Who we are, how we collaborate, team
-/contact/              Mailto CTAs with pre-filled subjects, per-area shortcuts
+/contact/              Contact form (topic = service area) and company contacts
 /privacy/              Privacy notice (static site, no cookies)
 /legal/                Company identifiers (mandatory for Italian companies)
 /sitemap.xml, /robots.txt, favicon

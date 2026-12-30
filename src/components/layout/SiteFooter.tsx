@@ -9,7 +9,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-ink text-cream">
-      <Container className="pb-6 pt-12">
+      <Container className="pb-6 pt-10">
         <div className="flex items-end gap-3">
           <Link href="/" aria-label="Quantum Care — home" className="shrink-0">
             <QMark className="h-11 w-auto" />
@@ -17,8 +17,8 @@ export function SiteFooter() {
           <div className="h-[6px] flex-1 bg-cream" />
         </div>
 
-        <div className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[3fr_1fr_1fr_1fr]">
-          <p className="max-w-[32em] sm:max-lg:col-span-3">
+        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-[3fr_1fr_1fr_1fr]">
+          <p className="max-w-[32em] max-sm:col-span-2 sm:max-lg:col-span-3">
             {site.description}
           </p>
           {footerColumns.map((col) => (
@@ -40,7 +40,7 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-12 h-[6px] bg-cream" />
+        <div className="mt-8 h-[6px] bg-cream" />
         <div className="mt-5 flex flex-wrap justify-between gap-x-6 gap-y-2 text-small font-normal">
           <p className="basis-full">
             {[

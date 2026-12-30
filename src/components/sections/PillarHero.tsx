@@ -4,10 +4,10 @@ import { LivingGradient } from "@/components/ui/LivingGradient";
 import { SerifHeading } from "@/components/ui/Text";
 import { asset } from "@/lib/assets";
 
-/** Full-bleed gradient hero of a service page: centred serif title + tagline. */
+/** Gradient hero of a service page, about half a screen so the text below is visible at once. */
 export function PillarHero({ pillar }: { pillar: Pillar }) {
   return (
-    <section className="relative isolate flex h-[calc(100svh-6rem)] max-h-[800px] min-h-[440px] flex-col items-center justify-center bg-purple px-gutter text-center text-cream">
+    <section className="relative isolate flex h-[52svh] max-h-[480px] min-h-[340px] flex-col items-center justify-center bg-purple px-gutter text-center text-cream">
       <LivingGradient
         src={asset("/images/gradient-purple-wide.jpg")}
         className="absolute inset-0 -z-10"

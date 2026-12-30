@@ -31,11 +31,9 @@ export interface Pillar {
   process?: ProcessStep[];
   /** Short Q&A shown in the FAQ accordion. */
   faqs?: Faq[];
-  /** Call to action used on the Contact page cards and the page footer band. */
-  cta: Cta;
   /** SEO description (≤ 160 chars). */
   seoDescription: string;
-  /** Card tint on the home page / contact page. */
+  /** Card tint. */
   tone: Tone;
 }
 
@@ -56,14 +54,6 @@ export interface ProcessStep {
 export interface Faq {
   question: string;
   answer: string;
-}
-
-export interface Cta {
-  heading: string;
-  body: string;
-  buttonLabel: string;
-  /** Pre-filled e-mail subject for the mailto link. */
-  mailSubject: string;
 }
 
 /** A research / tooling project shown in the Research section. */

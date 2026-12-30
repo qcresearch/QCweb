@@ -20,7 +20,7 @@ Next.js 16 · TypeScript · Tailwind CSS 4 · static export · MIT
 | `/clinical-research/` | Clinical research methodology & biostatistics |
 | `/evidence-synthesis/` | Evidence synthesis, consensus methods, clinical practice guidelines |
 | `/research/` | Research & tools — methodological research, open-source projects (→ GitHub), custom automation |
-| `/about/` · `/contact/` · `/faq/` | Company tiles, mailboxes and per-area shortcuts, all questions |
+| `/about/` · `/contact/` · `/faq/` | Company tiles, contact form and company contacts, all questions |
 | `/privacy/` · `/legal/` | Privacy notice, mandatory company information |
 
 ## Getting started

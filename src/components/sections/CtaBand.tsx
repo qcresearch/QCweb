@@ -21,7 +21,7 @@ export function CtaBand({
       <Container className="flex flex-col items-center py-band text-center">
         <SerifHeading text={heading} />
         <p className="mt-5 max-w-[34em]">{body}</p>
-        <div className="mt-12 w-[240px] max-w-full">
+        <div className="mt-8 w-[240px] max-w-full">
           <LineButton href={href} rule="border-lavender">
             {buttonLabel}
           </LineButton>

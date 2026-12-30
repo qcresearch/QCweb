@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { contact } from "@/content/contact";
 import { pillars } from "@/content/pillars";
 import { ArrowUpRight } from "@/components/brand/icons";
@@ -11,8 +11,8 @@ import { SerifHeading, SideNote } from "@/components/ui/Text";
 const { form } = contact;
 const input = "mt-1 block w-full rounded-none border-b-[4px] border-purple bg-transparent py-2 text-lead font-normal";
 
-/** Contact form. The script that turns it into an e-mail is docs/contact-form.gs. */
-export function ContactForm({ action, email }: { action: string; email: string }) {
+/** Contact form, with the company's contacts (`children`) beside it. The script that turns it into an e-mail is docs/contact-form.gs. */
+export function ContactForm({ action, email, children }: { action: string; email: string; children: ReactNode }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -28,11 +28,12 @@ export function ContactForm({ action, email }: { action: string; email: string }
   }
 
   return (
-    <Container as="section" className="pt-section">
+    <Container as="section" className="pt-12">
       <div className="grid items-start gap-x-16 gap-y-10 lg:grid-cols-[2fr_3fr]">
         <div>
           <SerifHeading text={form.title} />
-          <SideNote className="mt-6">{form.note}</SideNote>
+          <SideNote className="mb-8 mt-4">{form.note}</SideNote>
+          {children}
         </div>
         <div>
           {status !== "sent" && (

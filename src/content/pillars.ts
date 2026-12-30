@@ -124,12 +124,6 @@ export const pillars: Pillar[] = [
           "When our contribution meets authorship criteria (ICMJE) we are glad to co-author; otherwise an acknowledgement is fine. We agree on this at the proposal stage, not at submission.",
       },
     ],
-    cta: {
-      heading: "Designing or analysing a study?",
-      body: "Tell us about the question, the data and the deadline. We reply within two working days with our initial thoughts and a proposed way forward.",
-      buttonLabel: "Discuss your study",
-      mailSubject: "Clinical research — study design / statistics",
-    },
   },
 
   // ---------------------------------------------------------------------------
@@ -238,12 +232,6 @@ export const pillars: Pillar[] = [
           "Yes — from item generation to the final report — or we can support just the parts you need, such as the analysis between rounds.",
       },
     ],
-    cta: {
-      heading: "Planning a review, a consensus or a guideline?",
-      body: "Share the clinical question and the context. We will tell you which review type fits, how long it takes and where automation can safely speed it up.",
-      buttonLabel: "Talk to us about evidence",
-      mailSubject: "Evidence synthesis — review / consensus / guideline",
-    },
   },
 
   // ---------------------------------------------------------------------------
@@ -338,12 +326,6 @@ export const pillars: Pillar[] = [
           "Only within a data-processing agreement and the client's infrastructure. Our public tools run entirely in the browser and ship with synthetic data precisely so they can be tried safely.",
       },
     ],
-    cta: {
-      heading: "Have a task that should be automated — or an idea to research together?",
-      body: "Describe the workflow or the question. We will tell you whether it is a two-week tool, a research project, or something that already exists.",
-      buttonLabel: "Propose a project",
-      mailSubject: "Research & tools — automation / collaboration",
-    },
   },
 ];
 

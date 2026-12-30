@@ -15,7 +15,7 @@ export function OtherServices({ pillars }: { pillars: Pillar[] }) {
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:col-span-2">
         {pillars.map((p) => (
-          <PillarCard key={p.slug} pillar={p} buttonLabel={home.services.buttonLabel} />
+          <PillarCard key={p.slug} pillar={p} buttonLabel={home.services.buttonLabel} compact />
         ))}
       </div>
     </Container>

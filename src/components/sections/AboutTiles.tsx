@@ -8,7 +8,7 @@ export function AboutTiles() {
   const [origins, clients, research, team] = about.tiles;
   const [warm, purple] = about.images;
   return (
-    <section className="mx-auto mt-section grid w-full max-w-[1512px] lg:grid-cols-3">
+    <section className="mx-auto mt-12 grid w-full max-w-[1512px] lg:grid-cols-3">
       <TextTile {...origins} />
       <ImageTile {...warm} />
       <TextTile {...clients} />
@@ -21,9 +21,9 @@ export function AboutTiles() {
 
 function TextTile({ title, body, tone }: (typeof about.tiles)[number]) {
   return (
-    <div className={`flex min-h-[320px] flex-col p-gutter lg:min-h-[clamp(420px,36vw,560px)] ${toneClass[tone]}`}>
+    <div className={`p-gutter lg:min-h-[320px] ${toneClass[tone]}`}>
       <h2 className="text-center font-serif text-title">{title}</h2>
-      <div className="mt-auto space-y-4 pt-10">
+      <div className="mt-6 space-y-4">
         {body.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
@@ -33,5 +33,5 @@ function TextTile({ title, body, tone }: (typeof about.tiles)[number]) {
 }
 
 function ImageTile({ src }: { src: string }) {
-  return <LivingGradient src={asset(src)} className="relative min-h-[260px]" />;
+  return <LivingGradient src={asset(src)} className="relative min-h-[200px]" />;
 }

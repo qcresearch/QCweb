@@ -46,8 +46,8 @@
   --text-small--line-height: 1.5;
 
   /* Vertical rhythm: gap between sections, padding inside coloured bands. */
-  --spacing-section: clamp(4.5rem, 8vw, 7.5rem);
-  --spacing-band: clamp(3.5rem, 6vw, 5.5rem);
+  --spacing-section: clamp(3.5rem, 5.5vw, 5rem);
+  --spacing-band: clamp(2.75rem, 4.5vw, 4rem);
 
   /* Page side padding: equal on both sides, and past the 1512px canvas it grows
      so full-bleed blocks line up with everything else. */

@@ -10,7 +10,7 @@ export const principles: Principle[] = [
   {
     title: "Clear about uncertainty",
     description:
-      "We tell you what the data can and cannot support. If a sample size depends on a weak assumption, we write it down.",
+      "We tell you what the data can and cannot show. We base the sample size on the aim of the study and on well-supported assumptions, to the standard that ethics committees expect.",
   },
   {
     title: "Reproducible",

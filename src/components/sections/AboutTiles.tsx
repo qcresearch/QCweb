@@ -5,16 +5,16 @@ import { asset } from "@/lib/assets";
 
 /** About: 3 × 2 grid — text tile, image, text tile / text tile, image, text tile. */
 export function AboutTiles() {
-  const [origins, clients, research, team] = about.tiles;
+  const [team, clients, research, origins] = about.tiles;
   const [warm, purple] = about.images;
   return (
     <section className="mx-auto mt-12 grid w-full max-w-[1512px] lg:grid-cols-3">
-      <TextTile {...origins} />
+      <TextTile {...team} />
       <ImageTile {...warm} />
       <TextTile {...clients} />
       <TextTile {...research} />
       <ImageTile {...purple} />
-      <TextTile {...team} />
+      <TextTile {...origins} />
     </section>
   );
 }

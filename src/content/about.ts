@@ -12,13 +12,14 @@ export interface AboutTile {
 
 export const about = {
   title: "About",
-  lede: "A small, independent consultancy for clinical research, based in Italy.",
+  lede: "A small, multidisciplinary consultancy for clinical research, based in Italy.",
   tiles: [
     {
-      title: "Origins",
+      title: "Team",
       tone: "sand",
       body: [
-        "Quantum Care was founded in Italy in 2025 to give clinical researchers the methodological and statistical support that is usually found only in large academic centres. We prefer to be involved early, when the study is still an idea.",
+        "Our team has expertise in medicine, biostatistics, clinical epidemiology and evidence synthesis. It is rare to find all of these in one small group.",
+        "For you it means that we can discuss the clinical question as well as the statistics, and follow a project from the first idea to the publication.",
       ],
     },
     {
@@ -36,11 +37,10 @@ export const about = {
       ],
     },
     {
-      title: "Team",
+      title: "Origins",
       tone: "purple",
       body: [
-        // TODO: add two or three sentences of real biography.
-        "Quantum Care is run by its founder, a biostatistician and research methodologist.",
+        "Quantum Care was founded in Italy in 2025 to give clinical researchers the methodological and statistical support that is usually found only in large academic centres. It is run by its founder, a biostatistician and research methodologist.",
       ],
     },
   ] satisfies AboutTile[],

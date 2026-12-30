@@ -25,7 +25,7 @@ export const pillars: Pillar[] = [
       "Study design, biostatistics and data analysis for clinical trials, observational studies and registries, including causal inference from observational data.",
     intro: [
       "We like to start early, while the research question is still being defined, because the main choices are made before the first patient is enrolled. When a trial is not possible, we can use observational data to study cause and effect, if the data allow it.",
-      "We are methodologists and biostatisticians. With each analysis you receive the code and an explanation of the choices we made.",
+      "Our team combines training in statistics, medicine and clinical epidemiology, so we can discuss the clinical question as well as the analysis. With each analysis you receive the code and an explanation of the choices we made.",
     ],
     services: [
       {
@@ -55,7 +55,7 @@ export const pillars: Pillar[] = [
       {
         title: "Sample size and simulation",
         description:
-          "We calculate the sample size and explain the assumptions behind it. When a design has no standard formula, we use simulation.",
+          "We calculate the sample size from the aim of the study and justify each assumption, as ethics committees expect. When a design has no standard formula, we use simulation.",
         items: [
           "Superiority, non-inferiority and equivalence trials",
           "Simulation for adaptive and other complex designs",
@@ -138,8 +138,8 @@ export const pillars: Pillar[] = [
     seoDescription:
       "Systematic and scoping reviews, Delphi and other consensus studies, and methodological support for clinical practice guidelines with GRADE.",
     intro: [
-      "We work with scientific societies, hospitals and guideline panels. We can follow the whole process, from the review question to the final recommendations, or take on only the part you need.",
-      "We use language models for the repetitive parts of a review, such as removing duplicates or preparing a first draft of the data extraction. A person checks the output and remains responsible for every decision.",
+      "We work with scientific societies, hospitals and guideline panels. We can follow the whole process, from the review question to the final recommendations, or take on only the part you need. Language models help us with the repetitive steps, and a person checks the output and remains responsible for every decision.",
+      "Our specialists in evidence synthesis work with colleagues trained in medicine, clinical epidemiology and biostatistics. The same team can carry out the review, run the meta-analysis and support the panel.",
     ],
     services: [
       {
@@ -236,8 +236,8 @@ export const pillars: Pillar[] = [
     seoDescription:
       "Research on clinical research methods, open-source tools, and custom software that automates repetitive work for research teams.",
     intro: [
-      "In our consulting work we see which tasks take up a team's time and where the usual methods fall short. Some of these problems become research projects and others become software.",
-      "We also try out new ideas here before using them with clients. We are especially interested in how far language models can be trusted in evidence synthesis.",
+      "In our consulting work we see which tasks take up a team's time and where the usual methods fall short. Some of these problems become research projects and others become software. We are especially interested in how far language models can be trusted in evidence synthesis.",
+      "The people behind this work have experience in biostatistics, medicine, clinical epidemiology and evidence synthesis. We try out new ideas here before using them with clients.",
     ],
     services: [
       {

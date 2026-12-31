@@ -5,10 +5,12 @@ import { asset } from "@/lib/assets";
 /** "Who it is for" ("Typical clients" in the mockup): purple band with five drifting gradient discs and captions. */
 export function ClientsSection({
   audiences,
+  image,
   eyebrow = "Audience",
   title = "Who it is for",
 }: {
   audiences: string[];
+  image: string;
   eyebrow?: string;
   title?: string;
 }) {
@@ -23,9 +25,9 @@ export function ClientsSection({
               {/* Grey icon placeholders in the mockup; replace with real icons when available. */}
               <span
                 aria-hidden="true"
-                className="block size-12 shrink-0 rounded-full sm:size-[88px] bg-[length:170%] motion-safe:animate-drift"
+                className="block size-12 shrink-0 rounded-full sm:size-[88px] bg-[length:300%] brightness-150 motion-safe:animate-drift"
                 style={{
-                  backgroundImage: `url(${asset("/images/gradient-warm.jpg")})`,
+                  backgroundImage: `url(${asset(image)})`,
                   backgroundPosition: `${i * 25}% ${10 + i * 20}%`,
                   animationDelay: `${i * -5}s`,
                 }}

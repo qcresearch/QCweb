@@ -4,8 +4,8 @@ import { Eyebrow, SerifHeading } from "@/components/ui/Text";
 
 /**
  * "How we work" (principles): title above a ruled list in two
- * columns. Home renders it as a sand band with cream rules; About renders it
- * on the page background with purple rules.
+ * columns. Home renders it as a sand band; About renders it on the page
+ * background.
  */
 export function PrinciplesSection({
   eyebrow,
@@ -18,7 +18,6 @@ export function PrinciplesSection({
   band?: boolean;
   className?: string;
 }) {
-  const rule = band ? "border-cream" : "border-purple";
   return (
     <section className={`${band ? "bg-sand py-band" : ""} ${className}`}>
       <Container>
@@ -26,7 +25,7 @@ export function PrinciplesSection({
         <SerifHeading text={title} className="mt-2" />
         <dl className="mt-8 grid gap-x-4 gap-y-6 lg:grid-cols-2">
           {principles.map((p) => (
-            <div key={p.title} className={`border-t-[6px] pt-4 ${rule}`}>
+            <div key={p.title} className="border-t-[6px] border-purple pt-4">
               <dt className="text-lead font-bold">{p.title}</dt>
               <dd className="mt-2 max-w-[38em]">{p.description}</dd>
             </div>

@@ -20,7 +20,12 @@ the source of truth for composition, palette and glyphs. Sizes, spacing and
 margins were harmonised at the owner's request (2026-12-29), so they are
 **not** the mockup's pixel values:
 
-- Palette and fonts: `globals.css` `@theme` (cream/ink/purple/lavender/sand/grey).
+- Palette and fonts: `globals.css` `@theme` (cream/ink/night/purple/lavender/sand/grey).
+  The owner moved it from purple to blue (2026-12-30): `purple` is now indigo,
+  `lavender` periwinkle, `night` replaces black surfaces.
+- On a service page the hero picture sets the palette of the whole page: the same
+  tokens are redefined per `data-pillar` in `globals.css`. Only the logo
+  (`--color-brand`) stays the same everywhere.
   Designer's fonts are **Lastik** (headings, line-height 1) and **Neue Haas
   Grotesk** (text) — both commercial and not yet licensed; the site runs on
   Fraunces / Helvetica Neue → Inter stand-ins (`src/app/layout.tsx`). Never
@@ -32,7 +37,8 @@ margins were harmonised at the owner's request (2026-12-29), so they are
   add one-off pixel sizes.
 - Side margins are symmetric. Full-bleed blocks use `px-edge` so their text
   lines up with `Container` at any width.
-- `LineButton` rules are cream on cards, lavender on purple, as in the mockup.
+- `LineButton` rules are `purple` on cards (the mockup's cream vanished on the lighter
+  sand) and `lavender` on purple.
 - Card titles use `--color-card-title` (purple); the mockup's cream was
   unreadable on sand and grey.
 - The designer's gradient images move through `LivingGradient` (WebGL2); the

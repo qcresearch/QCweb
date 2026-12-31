@@ -82,9 +82,17 @@ Display" first, so a machine that has them installed shows the real faces.
   FAQ title beside the questions; process steps in one row instead of 2 × 2;
   shorter About tiles; short cards under "something else"; contacts and
   form in two coloured panels, without the three "where to start" cards (the form asks for the area).
+- **Blue palette** (owner's request, 30 December 2026): indigo `#3F4F9F` for the purple,
+  also in the logo, periwinkle `#B0C0FA` for the lavender, night blue `#232A54` for the
+  black surfaces, lighter sand `#EDE7D8` and blue-grey `#D3D8E4`. To confirm with the designer.
 - **Moving gradients**: the three gradient images are animated.
+- **One gradient per service page** (one for all in the mockup): the purple one,
+  the warm one (cropped and darkened for the cream title) and a petrol version
+  made from the purple one. To be replaced by the designer's own files. The colours of
+  each page follow its picture: indigo, brown and ochre, petrol and sand.
+- **Rules on cards** take the accent colour instead of cream, which vanished on the lighter sand.
 - **Card titles are purple**, not cream (cream on sand is about 1.4:1).
-- **"Typical clients" discs** show the warm gradient instead of flat grey,
+- **"Typical clients" discs** show the page's own gradient instead of flat grey,
   until real icons arrive.
 - **Carousel arrows** sit next to the title instead of covering the card text.
 

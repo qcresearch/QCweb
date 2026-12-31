@@ -20,7 +20,7 @@ export function ContactDetails() {
       <SerifHeading text={contact.details.title} />
       <dl className="mt-6 grid flex-1 lg:auto-rows-fr">
         {rows.map((r) => (
-          <div key={r.label} className="border-t-[4px] border-cream py-4">
+          <div key={r.label} className="border-t-[4px] border-purple py-4">
             <dt className="font-bold">{r.label}</dt>
             <dd className="mt-1 text-lead font-normal">
               {r.href ? (

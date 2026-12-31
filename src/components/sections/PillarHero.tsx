@@ -7,9 +7,12 @@ import { asset } from "@/lib/assets";
 /** Gradient hero of a service page. It fills the screen on purpose: the moving gradient is the opening. */
 export function PillarHero({ pillar }: { pillar: Pillar }) {
   return (
-    <section className="relative isolate flex h-[calc(100svh-6rem)] max-h-[800px] min-h-[440px] flex-col items-center justify-center bg-purple px-gutter text-center text-cream">
+    <section
+      data-pillar={pillar.slug}
+      className="relative isolate flex h-[calc(100svh-6rem)] max-h-[800px] min-h-[440px] flex-col items-center justify-center bg-purple px-gutter text-center text-cream"
+    >
       <LivingGradient
-        src={asset("/images/gradient-purple-wide.jpg")}
+        src={asset(pillar.heroImage)}
         className="absolute inset-0 -z-10"
       />
       <SerifHeading as="h1" text={pillar.title} size="display" />

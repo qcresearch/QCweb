@@ -18,6 +18,7 @@ export const pillars: Pillar[] = [
     shortTitle: "Clinical research",
     menuTitle: "Clinical research methodology",
     tone: "lavender",
+    heroImage: "/images/gradient-purple-wide.jpg",
     tagline: "We help you design the study and analyse the data.",
     summary:
       "We work on clinical trials, observational studies and registries, from the protocol to the publication. We also use observational data to answer causal questions.",
@@ -132,6 +133,7 @@ export const pillars: Pillar[] = [
     shortTitle: "Evidence synthesis",
     menuTitle: "Evidence synthesis and guidelines",
     tone: "sand",
+    heroImage: "/images/gradient-warm-wide.jpg",
     tagline: "Systematic reviews, consensus studies and clinical guidelines.",
     summary:
       "We carry out systematic and scoping reviews, run Delphi and other consensus studies, and support the panels that write clinical practice guidelines.",
@@ -230,6 +232,7 @@ export const pillars: Pillar[] = [
     shortTitle: "Research & tools",
     menuTitle: "Research and tools",
     tone: "grey",
+    heroImage: "/images/gradient-petrol-wide.jpg",
     tagline: "We study research methods and write software.",
     summary:
       "We do our own research on methods, publish open-source tools and build software for the needs of a specific team.",

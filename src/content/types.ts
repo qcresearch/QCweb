@@ -35,6 +35,8 @@ export interface Pillar {
   seoDescription: string;
   /** Card tint. */
   tone: Tone;
+  /** Moving picture at the top of the page. Dark enough for the cream title. */
+  heroImage: string;
 }
 
 export type Tone = "lavender" | "sand" | "grey" | "purple" | "dark" | "cream";

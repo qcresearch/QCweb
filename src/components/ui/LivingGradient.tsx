@@ -29,9 +29,9 @@ void main() {
 
   vec2 p = uv * vec2(screen, 1.), q = p;
   for (float i = 1.; i < 4.; i++)
-    q += .13 / i * sin(i * 2.3 * q.yx + t * vec2(.31, .23) + i * vec2(1.7, 4.1));
+    q += .19 / i * sin(i * 2.1 * q.yx + t * vec2(.52, .39) + i * vec2(1.7, 4.1));
   vec2 toPointer = pointer * vec2(screen, 1.) - p;
-  q += toPointer * .22 * exp(-dot(toPointer, toPointer) * 5.);
+  q += toPointer * .32 * exp(-dot(toPointer, toPointer) * 4.);
 
   vec2 at = (uv - .5) * cover * .85 + .5 + (q - p) * cover / vec2(screen, 1.);
   vec3 sum = vec3(0.);

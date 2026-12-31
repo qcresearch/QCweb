@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — mapped 1:1 from the designer's mockup (graphics/version1).
+ * Design tokens.
  *
- * Palette (exact hex from the Figma export):
- *   cream    #FDFBF1  page background, text on dark
- *   ink      #282626  text, footer background
- *   purple   #665CAD  primary accent, buttons, CTA bands
- *   lavender #BBB2FF  cards, menu overlay
- *   sand     #E1DAC0  cards, principles band
- *   grey     #BBBBBB  cards, FAQ band
+ * The palette moved from the mockup's purple to blue at the owner's request
+ * (2026-12-30). The names are still the mockup's; its colours are in brackets.
+ *   cream    page background, text on dark
+ *   ink      text
+ *   night    dark cards, footer [ink #282626]
+ *   brand    "care" in the logo, the same on every page [#665CAD]
+ *   purple   indigo: primary accent, buttons, CTA bands [#665CAD]
+ *   lavender periwinkle: cards, menu overlay [#BBB2FF]
+ *   sand     cards, principles band [#E1DAC0]
+ *   grey     blue-grey: cards, FAQ band [#BBBBBB]
  *
  * Type and spacing are a harmonised, fluid version of the mockup: same
  * hierarchy and proportions, six sizes instead of ten, scaled to the viewport.
@@ -17,12 +20,14 @@
 @theme {
   --color-cream: #fdfbf1;
   --color-ink: #282626;
-  --color-purple: #665cad;
-  --color-lavender: #bbb2ff;
-  --color-sand: #e1dac0;
-  --color-grey: #bbbbbb;
+  --color-night: #232a54;
+  --color-brand: #3f4f9f;
+  --color-purple: #3f4f9f;
+  --color-lavender: #b0c0fa;
+  --color-sand: #ede7d8;
+  --color-grey: #d3d8e4;
   /* Card titles. The mockup uses cream, which is about 1.4:1 on sand (unreadable);
-     purple is the mockup's own colour for the 01–04 numerals. */
+     the accent is the mockup's own choice for the 01–04 numerals. */
   --color-card-title: var(--color-purple);
 
   /* Designer's faces first (used automatically once licensed files are installed
@@ -61,6 +66,23 @@
     from { background-position: 0% 10%; }
     to { background-position: 100% 90%; }
   }
+}
+
+/* On a service page the hero picture sets the colours of everything around it,
+   header and footer included. Clinical research keeps the default blues. */
+:root:has([data-pillar="evidence-synthesis"]) {
+  --color-night: #3b2719;
+  --color-purple: #7b4721;
+  --color-lavender: #e3bf90;
+  --color-sand: #eee0c8;
+  --color-grey: #e6dccb;
+}
+:root:has([data-pillar="research"]) {
+  --color-night: #14303f;
+  --color-purple: #27586f;
+  --color-lavender: #a8ccd4;
+  --color-sand: #ebe0c9;
+  --color-grey: #d5e0e2;
 }
 
 html {

@@ -24,7 +24,7 @@ export function PillarPage({ pillar, children }: { pillar: Pillar; children?: Re
       <OfferSection eyebrow="Services" title="What we offer" groups={pillar.services} />
       {children}
       <ProcessSection steps={pillar.process ?? site.process} />
-      <ClientsSection audiences={pillar.audiences} />
+      <ClientsSection audiences={pillar.audiences} image={pillar.heroImage} />
       {pillar.faqs && pillar.faqs.length > 0 && (
         <FaqSection groups={[{ items: pillar.faqs }]} />
       )}

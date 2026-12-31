@@ -8,7 +8,7 @@ import { Container } from "@/components/ui/Container";
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-ink text-cream">
+    <footer className="bg-night text-cream">
       <Container className="pb-6 pt-10">
         <div className="flex items-end gap-3">
           <Link href="/" aria-label="Quantum Care, home" className="shrink-0">

@@ -4,16 +4,16 @@ import { ArrowUpRight } from "@/components/brand/icons";
 
 /**
  * The mockup's button: a bold label between two rules with a ↗ arrow at the
- * right end. As designed, rules are cream on cards and lavender on purple.
+ * right end. Rules take the accent colour on cards and lavender on purple.
  */
 export function LineButton({
   href,
   children,
-  rule = "border-cream",
+  rule = "border-purple",
 }: {
   href: string;
   children: ReactNode;
-  rule?: "border-cream" | "border-lavender" | "border-purple";
+  rule?: "border-lavender" | "border-purple";
 }) {
   const inner = (
     <>

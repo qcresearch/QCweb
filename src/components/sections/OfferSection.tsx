@@ -8,8 +8,8 @@ import { Eyebrow, SerifHeading, toneClass } from "@/components/ui/Text";
 
 const tones: Tone[] = ["sand", "lavender", "dark"];
 
-/** Translucent list background per card tone, as in the mockup. */
-const insets = ["bg-cream/50", "bg-purple/40", "bg-cream/50"];
+/** Translucent list background per card tone; light text on the dark card, where the mockup's was hard to read. */
+const insets = ["bg-cream/50 text-ink", "bg-cream/50 text-ink", "bg-cream/15 text-cream"];
 
 /**
  * "What we offer": a horizontal carousel of cards (sand → lavender → dark,
@@ -56,7 +56,7 @@ export function OfferSection({
           >
             <h3 className="min-h-[3.4em] text-balance text-center font-serif text-title">{g.title}</h3>
             <ul
-              className={`mt-6 rounded-inset px-5 py-4 text-small text-ink ${insets[i % insets.length]}`}
+              className={`mt-6 rounded-inset px-5 py-4 text-small ${insets[i % insets.length]}`}
             >
               {g.items.map((item) => (
                 <li key={item} className="flex gap-2.5">
@@ -87,7 +87,7 @@ function StepButton({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="flex h-11 w-16 cursor-pointer items-center justify-center bg-ink text-lavender transition-opacity hover:opacity-80"
+      className="flex h-11 w-16 cursor-pointer items-center justify-center bg-night text-lavender transition-opacity hover:opacity-80"
     >
       <ArrowRight className={`size-6 ${flip ? "rotate-180" : ""}`} />
     </button>

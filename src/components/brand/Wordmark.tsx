@@ -5,7 +5,7 @@
  */
 export function Wordmark({
   className = "",
-  accent = "var(--color-purple)",
+  accent = "var(--color-brand)",
   title = "Quantum Care",
 }: {
   className?: string;

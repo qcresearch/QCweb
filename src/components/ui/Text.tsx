@@ -41,6 +41,6 @@ export const toneClass = {
   sand: "bg-sand text-ink",
   grey: "bg-grey text-ink",
   purple: "bg-purple text-cream",
-  dark: "bg-ink text-cream",
+  dark: "bg-night text-cream",
   cream: "bg-cream text-ink",
 } as const;

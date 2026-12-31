@@ -22,13 +22,14 @@ export function LineButton({
     </>
   );
   const cls = `group flex w-full items-center justify-between gap-4 border-y-[4px] py-[6px] ${rule}`;
-  const external = /^(https?:|mailto:)/.test(href);
+  const external = /^https?:/.test(href);
   if (external) {
     return (
       <a
         href={href}
         className={cls}
-        {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        target="_blank"
+        rel="noopener noreferrer"
       >
         {inner}
       </a>

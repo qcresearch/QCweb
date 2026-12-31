@@ -5,7 +5,6 @@ import { Wordmark } from "@/components/brand/Wordmark";
 import { Container } from "@/components/ui/Container";
 import { LineButton } from "@/components/ui/LineButton";
 import { Eyebrow, SerifHeading } from "@/components/ui/Text";
-import { mailto } from "@/lib/mailto";
 
 /**
  * Home hero as designed: full-width wordmark, lavender title block, then a
@@ -32,7 +31,7 @@ export function HomeHero() {
         <div className="flex flex-col gap-12 bg-purple p-[clamp(1.5rem,3.6vw,3.5rem)] text-cream">
           <SerifHeading as="h2" text={hero.projectHeading} />
           <div className="mt-auto">
-            <LineButton href={mailto(hero.projectMailSubject)} rule="border-lavender">
+            <LineButton href="/contact/" rule="border-lavender">
               {hero.projectButton}
             </LineButton>
           </div>

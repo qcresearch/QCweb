@@ -4,7 +4,6 @@ import { home } from "@/content/home";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { PageTitle } from "@/components/sections/PageTitle";
-import { mailto } from "@/lib/mailto";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
@@ -25,7 +24,7 @@ export default function FaqPage() {
         heading={home.cta.heading}
         body={home.cta.body}
         buttonLabel={home.cta.buttonLabel}
-        href={mailto(home.cta.mailSubject)}
+        href="/contact/"
       />
     </>
   );

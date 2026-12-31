@@ -97,7 +97,7 @@ export interface SiteConfig {
   /** Canonical public URL without trailing slash. Used for sitemap/OG tags. */
   url: string;
   locale: string;
-  /** Primary mailbox used by every mailto: button. */
+  /** Primary mailbox, shown on the Contact page and in the legal texts. */
   contactEmail: string | null;
   /** Address the contact form posts to; the form is hidden while it is null. */
   contactFormUrl: string | null;

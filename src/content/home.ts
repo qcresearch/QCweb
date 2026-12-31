@@ -7,7 +7,6 @@ export const home = {
     faqLabel: "FAQ",
     projectHeading: "Do you have\na project?",
     projectButton: "Get in touch with our team",
-    projectMailSubject: "New project",
   },
   services: {
     eyebrow: "What we do",
@@ -28,6 +27,5 @@ export const home = {
     heading: "Tell us about your project",
     body: "The first call is free. We will tell you whether we can help, and how.",
     buttonLabel: "Get in touch",
-    mailSubject: "Enquiry",
   },
 };

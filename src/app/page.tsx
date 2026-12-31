@@ -4,7 +4,6 @@ import { ServicesSection } from "@/components/sections/ServicesSection";
 import { PrinciplesSection } from "@/components/sections/PrinciplesSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { mailto } from "@/lib/mailto";
 
 /** Home page: the sequence of sections from the designer's HOME mockup. */
 export default function HomePage() {
@@ -23,7 +22,7 @@ export default function HomePage() {
         heading={home.cta.heading}
         body={home.cta.body}
         buttonLabel={home.cta.buttonLabel}
-        href={mailto(home.cta.mailSubject)}
+        href="/contact/"
         className="mt-section"
       />
     </>

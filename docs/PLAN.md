@@ -70,7 +70,7 @@ Every pillar page follows the same skeleton so visitors learn it once:
 | Output | **Static export** (`output: "export"`) | No server, free hosting, trivially portable; everything the site needs is static |
 | Hosting | GitHub Pages via Actions (workflow included); Vercel also works unchanged | Free, in the repo, automatic on push to `main` |
 | Content | Typed TypeScript objects in `src/content/` | Content is reviewable in PRs, type-checked, and tested; no CMS to operate |
-| Contact | `mailto:` with pre-filled subjects, plus a form sent by a Google Apps Script (`docs/CONTACT-FORM.md`) | The e-mail provider is already Google: no further data processor |
+| Contact | Buttons lead to the Contact page: clickable addresses and a form sent by a Google Apps Script (`docs/CONTACT-FORM.md`) | The e-mail provider is already Google: no further data processor |
 | Quality | ESLint, `tsc`, Vitest content tests, CI on every push | Same bar as the other repos |
 
 ### Content / design separation (the rule that makes the redesign cheap)
